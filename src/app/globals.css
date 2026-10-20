@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #040d1f;
+  --color-navy-900: #071834;
+  --color-navy-800: #0b2550;
+  --color-navy-700: #10337a;
+  --color-brand: #0f2f6b;
+  --color-accent: #29abe2;
+  --color-accent-600: #1690c9;
+  --color-accent-soft: #a7d8f3;
+  --color-mist: #eef5fc;
+  --color-ink: #141c2b;
+  --color-steel: #6b6f76;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-montserrat);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Tarjeta con esquina recortada (como el modelo) */
+.cut-corner {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%);
+}
+
+/* Pestaña trapezoidal entre hero y servicios */
+.tab-trapezoid {
+  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+}
+
+/* Fondo tipo plano/blueprint */
+.blueprint {
+  background-image:
+    linear-gradient(rgba(41, 171, 226, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 171, 226, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(41, 171, 226, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 171, 226, 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

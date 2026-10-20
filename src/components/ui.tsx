@@ -1,0 +1,61 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Image, { type ImageProps } from "next/image";
+import { useState, type ReactNode } from "react";
+import { Building2 } from "lucide-react";
+
+/** Aparece suavemente al hacer scroll */
+export function Reveal({
+  children,
+  delay = 0,
+  y = 28,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  y?: number;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Imagen con respaldo de marca si la foto no carga */
+export function SmartImage({ alt, className, ...props }: ImageProps) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy-800 via-brand to-accent-600 ${className ?? ""}`}
+      >
+        <Building2 className="h-12 w-12 text-white/40" strokeWidth={1.25} />
+      </div>
+    );
+  }
+  return <Image alt={alt} className={className} onError={() => setFailed(true)} {...props} />;
+}
+
+export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return (
+    <p
+      className={`mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${
+        light ? "text-accent" : "text-accent-600"
+      }`}
+    >
+      <span className="h-px w-8 bg-current" />
+      {children}
+    </p>
+  );
+}

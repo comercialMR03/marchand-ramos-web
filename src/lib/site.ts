@@ -1,0 +1,141 @@
+// ─────────────────────────────────────────────────────────────
+//  Datos de la constructora. Edita este archivo para cambiar
+//  textos, contacto, cifras, servicios y proyectos de la web.
+//  (Los marcados con TODO son datos de ejemplo por confirmar.)
+// ─────────────────────────────────────────────────────────────
+
+export const site = {
+  name: "Marchand Ramos",
+  legalName: "Marchand Ramos Contratistas Generales E.I.R.L.",
+  tagline: "Contratistas Generales",
+  description:
+    "Constructora peruana especializada en edificaciones, viviendas y obras civiles. Ingeniería precisa, plazos cumplidos y calidad garantizada.",
+  phone: "+51 999 999 999", // TODO: teléfono real
+  whatsapp: "51999999999", // TODO: número de WhatsApp sin + ni espacios
+  email: "contacto@marchandramos.pe", // TODO: correo real
+  address: "Lima, Perú", // TODO: dirección real
+  hours: "Lun – Vie: 8:00 a 18:00 · Sáb: 8:00 a 13:00",
+  year: 2026,
+  social: {
+    facebook: "https://facebook.com/", // TODO
+    instagram: "https://instagram.com/", // TODO
+    linkedin: "https://linkedin.com/", // TODO
+  },
+};
+
+export const navLinks = [
+  { href: "#inicio", label: "Inicio" },
+  { href: "#servicios", label: "Servicios" },
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#nosotros", label: "Nosotros" },
+  { href: "#contacto", label: "Contacto" },
+];
+
+// Imágenes de referencia (Unsplash). Reemplázalas por fotos reales de
+// obras: guárdalas en /public/proyectos/ y usa rutas tipo "/proyectos/obra-1.jpg".
+const u = (id: string, w = 1400) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+export const images = {
+  hero: u("photo-1486406146926-c627a92ad1ab", 1600),
+  services: u("photo-1503387762-592deb58ef4e", 1600),
+  about: u("photo-1541888946425-d81bb19240f5", 1200),
+  testimonial: u("photo-1504307651254-35680f356dfd", 1000),
+};
+
+export const services = [
+  {
+    n: "01",
+    title: "Edificaciones Comerciales",
+    text: "Oficinas, locales comerciales y naves industriales ejecutados con ingeniería de alto rendimiento y control total de obra.",
+  },
+  {
+    n: "02",
+    title: "Viviendas y Residenciales",
+    text: "Casas y edificios multifamiliares a medida, con acabados de calidad y una arquitectura pensada para vivir mejor.",
+  },
+  {
+    n: "03",
+    title: "Obras Civiles e Infraestructura",
+    text: "Pistas, veredas, saneamiento, muros de contención y obras públicas que conectan y hacen crecer a las ciudades.",
+  },
+];
+
+export const extraServices = [
+  "Remodelaciones",
+  "Supervisión de obra",
+  "Estructuras metálicas",
+  "Expedientes técnicos",
+  "Instalaciones sanitarias y eléctricas",
+  "Movimiento de tierras",
+];
+
+// TODO: confirmar cifras reales
+export const stats = [
+  { value: 15, suffix: "+", label: "Años de experiencia" },
+  { value: 120, suffix: "+", label: "Proyectos entregados" },
+  { value: 80, suffix: "+", label: "Clientes satisfechos" },
+  { value: 100, suffix: "%", label: "Compromiso con la seguridad" },
+];
+
+// TODO: reemplazar por proyectos reales
+export const projects = [
+  {
+    title: "Residencial Los Álamos",
+    type: "Vivienda unifamiliar",
+    place: "La Molina, Lima",
+    img: u("photo-1600585154340-be6161a56a0c", 900),
+  },
+  {
+    title: "Centro Empresarial Mirador",
+    type: "Edificación comercial",
+    place: "San Isidro, Lima",
+    img: u("photo-1545324418-cc1a3fa10c00", 1100),
+  },
+  {
+    title: "Puente Vehicular Río Sur",
+    type: "Obra civil",
+    place: "Lurín, Lima",
+    img: u("photo-1513828583688-c52646db42da", 900),
+  },
+  {
+    title: "Interiores Torre Alba",
+    type: "Acabados y remodelación",
+    place: "Miraflores, Lima",
+    img: u("photo-1497366216548-37526070297c", 800),
+  },
+  {
+    title: "Condominio Las Palmeras",
+    type: "Multifamiliar",
+    place: "Surco, Lima",
+    img: u("photo-1600596542815-ffad4c1539a9", 800),
+  },
+  {
+    title: "Plaza Comercial Norte",
+    type: "Edificación comercial",
+    place: "Los Olivos, Lima",
+    img: u("photo-1582407947304-fd86f028f716", 1100),
+  },
+];
+
+export const values = [
+  "Cumplimiento estricto de plazos y presupuesto",
+  "Ingenieros y maestros de obra con experiencia",
+  "Seguridad y salud en obra (SST) en cada etapa",
+  "Materiales certificados y acabados de calidad",
+];
+
+export const testimonial = {
+  quote:
+    "Marchand Ramos no solo construyó nuestro edificio: nos acompañó en cada decisión. Su seriedad con los plazos y la calidad de la obra superaron lo que esperábamos.",
+  author: "Carlos Mendoza", // TODO: testimonio real
+  role: "Gerente General, Inmobiliaria Horizonte",
+};
+
+export const projectTypes = [
+  "Edificación comercial",
+  "Vivienda / residencial",
+  "Obra civil / infraestructura",
+  "Remodelación",
+  "Otro",
+];
