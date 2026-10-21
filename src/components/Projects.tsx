@@ -1,5 +1,5 @@
 import { ArrowRight, MapPin } from "lucide-react";
-import { projects } from "@/lib/site";
+import { content, projects } from "@/lib/site";
 import { Reveal, SmartImage } from "./ui";
 
 // Distribución tipo mosaico (igual que el modelo)
@@ -18,10 +18,10 @@ export default function Projects() {
       <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-16">
         <Reveal className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">
-            Nuestro portafolio
+            {content.projects.eyebrow}
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold text-navy-900 sm:text-4xl">
-            Obras que nos respaldan.
+            {content.projects.title}
           </h2>
           <span className="mx-auto mt-5 block h-1 w-14 rounded-full bg-accent" />
         </Reveal>
@@ -61,7 +61,7 @@ export default function Projects() {
             href="#contacto"
             className="group inline-flex items-center gap-3 rounded-lg bg-navy-900 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand"
           >
-            Solicitar portafolio completo
+            {content.projects.cta}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </a>
         </Reveal>

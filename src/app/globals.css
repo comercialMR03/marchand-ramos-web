@@ -37,7 +37,8 @@ body {
   clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
 }
 
-/* Fondo tipo plano/blueprint */
+/* Fondo tipo plano/blueprint (solo desde tablet: en celular cuesta mucho redibujarlo) */
+@media (min-width: 768px) {
 .blueprint {
   background-image:
     linear-gradient(rgba(41, 171, 226, 0.07) 1px, transparent 1px),
@@ -45,6 +46,7 @@ body {
     linear-gradient(rgba(41, 171, 226, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(41, 171, 226, 0.035) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

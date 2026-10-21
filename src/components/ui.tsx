@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image, { type ImageProps } from "next/image";
 import { useState, type ReactNode } from "react";
 import { Building2 } from "lucide-react";
@@ -17,10 +17,12 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
+  // Si el celular tiene activado "reducir movimiento", no animamos
+  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}

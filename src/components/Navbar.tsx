@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navLinks } from "@/lib/site";
+import { content, navLinks } from "@/lib/site";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -38,10 +38,10 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-5 sm:px-8 sm:pt-8">
       <nav
-        className={`mx-auto flex max-w-[1240px] items-center justify-between rounded-2xl border px-4 py-2 backdrop-blur-xl transition-all duration-300 sm:px-6 ${
+        className={`mx-auto flex max-w-[1240px] items-center justify-between rounded-2xl border px-4 py-2 transition-[background-color,box-shadow,border-color] duration-300 sm:px-6 md:backdrop-blur-xl ${
           scrolled
-            ? "border-white/70 bg-white/95 shadow-lg shadow-navy-900/10"
-            : "border-white/60 bg-white/90 shadow-xl shadow-navy-950/20"
+            ? "border-white/70 bg-white shadow-lg shadow-navy-900/10 md:bg-white/95"
+            : "border-white/60 bg-white shadow-xl shadow-navy-950/20 md:bg-white/90"
         }`}
       >
         <a href="#inicio" className="shrink-0" aria-label="Marchand Ramos - Inicio">
@@ -80,7 +80,7 @@ export default function Navbar() {
           href="#contacto"
           className="hidden rounded-lg bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-navy-700 md:inline-block"
         >
-          Cotizar proyecto
+          {content.nav.cta}
         </a>
 
         <button
@@ -99,7 +99,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mx-auto mt-2 max-w-[1240px] rounded-2xl border border-white/60 bg-white/95 p-3 shadow-xl backdrop-blur-xl md:hidden"
+            className="mx-auto mt-2 max-w-[1240px] rounded-2xl border border-white/60 bg-white p-3 shadow-xl md:hidden"
           >
             {navLinks.map((l) => (
               <a
@@ -118,7 +118,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="mt-2 block rounded-lg bg-brand px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-white"
             >
-              Cotizar proyecto
+              {content.nav.cta}
             </a>
           </motion.div>
         )}

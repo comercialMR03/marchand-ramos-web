@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { extraServices, images, services } from "@/lib/site";
+import { content, extraServices, images, services } from "@/lib/site";
 import { Eyebrow, Reveal, SmartImage } from "./ui";
 
 export default function Services() {
@@ -15,7 +15,7 @@ export default function Services() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-20 mix-blend-luminosity"
+          className="object-cover opacity-20 md:mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#6c8cc2] via-[#7d9bcd]/80 to-[#90acd8]" />
       </div>
@@ -24,14 +24,13 @@ export default function Services() {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-xl">
             <Eyebrow light>
-              <span className="text-white">Qué hacemos</span>
+              <span className="text-white">{content.services.eyebrow}</span>
             </Eyebrow>
             <h2 className="font-display text-3xl font-bold leading-tight text-navy-900 sm:text-4xl lg:text-[2.75rem]">
-              Dominamos cada escala de la construcción.
+              {content.services.title}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white">
-              Nuestro equipo multidisciplinario lleva precisión a edificaciones comerciales,
-              residencias y obras de infraestructura urbana.
+              {content.services.text}
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -39,7 +38,7 @@ export default function Services() {
               href="#contacto"
               className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white"
             >
-              Solicitar asesoría
+              {content.services.cta}
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </a>
           </Reveal>
@@ -58,7 +57,7 @@ export default function Services() {
                   href="#proyectos"
                   className="mt-8 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-accent-600"
                 >
-                  Ver proyectos
+                  {content.services.cardLink}
                   <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </article>
@@ -71,7 +70,7 @@ export default function Services() {
             {extraServices.map((s) => (
               <li
                 key={s}
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/15 px-4 py-2 text-xs font-medium text-white md:backdrop-blur-sm"
               >
                 <Check className="h-3.5 w-3.5 text-navy-900" />
                 {s}

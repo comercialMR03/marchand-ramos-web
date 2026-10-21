@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { images } from "@/lib/site";
+import { content, images } from "@/lib/site";
 import { SmartImage } from "./ui";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -12,7 +12,7 @@ export default function Hero() {
     <section id="inicio" className="relative isolate overflow-hidden bg-navy-900">
       {/* Imagen del edificio */}
       <motion.div
-        initial={{ opacity: 0, scale: 1.08 }}
+        initial={{ scale: 1.06 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease }}
         className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[64%]"
@@ -30,7 +30,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Brillo celeste */}
-      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[420px] w-[420px] rounded-full bg-accent/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[420px] w-[420px] hidden rounded-full bg-accent/20 blur-[120px] md:block" />
 
       <div className="mx-auto flex min-h-[640px] max-w-[1240px] flex-col justify-center px-6 pb-32 pt-36 sm:min-h-[720px] sm:px-10 lg:min-h-[780px] lg:px-16">
         <motion.p
@@ -40,18 +40,18 @@ export default function Hero() {
           className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-accent"
         >
           <span className="h-px w-10 bg-accent" />
-          Contratistas generales
+          {content.hero.eyebrow}
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.8, ease }}
           className="max-w-2xl font-display text-[2.6rem] font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
         >
-          Construimos el futuro con{" "}
+          {content.hero.titleStart}{" "}
           <span className="bg-gradient-to-r from-accent to-accent-soft bg-clip-text text-transparent">
-            solidez
+            {content.hero.titleHighlight}
           </span>
         </motion.h1>
 
@@ -61,8 +61,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.45, ease }}
           className="mt-7 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg"
         >
-          Edificaciones, viviendas y obras civiles ejecutadas con ingeniería precisa, plazos
-          cumplidos y la calidad que tu proyecto merece.
+          {content.hero.text}
         </motion.p>
 
         <motion.div
@@ -75,14 +74,14 @@ export default function Hero() {
             href="#proyectos"
             className="group inline-flex items-center gap-2 rounded-lg bg-accent px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-navy-950 transition hover:bg-accent-soft"
           >
-            Ver proyectos
+            {content.hero.ctaPrimary}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </a>
           <a
             href="#servicios"
             className="inline-flex items-center rounded-lg border border-white/40 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:border-white hover:bg-white/10"
           >
-            Nuestros servicios
+            {content.hero.ctaSecondary}
           </a>
         </motion.div>
 
@@ -96,8 +95,8 @@ export default function Hero() {
             <ShieldCheck className="h-6 w-6" />
           </span>
           <div>
-            <p className="font-display text-lg font-bold leading-none text-white">Obras garantizadas</p>
-            <p className="mt-1 text-xs text-white/60">Calidad, seguridad y cumplimiento</p>
+            <p className="font-display text-lg font-bold leading-none text-white">{content.hero.badgeTitle}</p>
+            <p className="mt-1 text-xs text-white/60">{content.hero.badgeText}</p>
           </div>
         </motion.div>
       </div>

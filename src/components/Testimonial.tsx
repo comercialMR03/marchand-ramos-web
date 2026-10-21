@@ -1,4 +1,4 @@
-import { images, testimonial } from "@/lib/site";
+import { content, images, testimonial } from "@/lib/site";
 import { Reveal, SmartImage } from "./ui";
 
 export default function Testimonial() {
@@ -14,7 +14,7 @@ export default function Testimonial() {
                 &ldquo;
               </span>
               <h2 className="-mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
-                Construimos confianza en cada ladrillo
+                {content.testimonial.title}
               </h2>
               <blockquote className="mt-6 max-w-xl text-base italic leading-relaxed text-white/85">
                 &ldquo;{testimonial.quote}&rdquo;

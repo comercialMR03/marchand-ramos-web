@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ChevronDown, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
-import { projectTypes, site } from "@/lib/site";
+import { content, projectTypes, site } from "@/lib/site";
 import { Reveal } from "./ui";
 
 const inputCls =
@@ -17,7 +17,7 @@ export default function Contact() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const msg = [
-      "Hola Marchand Ramos, quisiera una cotización:",
+      content.contact.whatsappIntro,
       `• Nombre: ${d.get("name")}`,
       `• Teléfono: ${d.get("phone")}`,
       `• Tipo de proyecto: ${d.get("type")}`,
@@ -37,16 +37,17 @@ export default function Contact() {
 
   return (
     <section id="contacto" className="blueprint relative bg-navy-900 py-24 lg:py-28">
-      <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 rounded-full bg-accent/10 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 hidden rounded-full bg-accent/10 blur-[120px] md:block" />
 
       <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 px-6 sm:px-10 lg:grid-cols-2 lg:px-16">
         <Reveal>
           <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
-            ¿Listo para <span className="text-accent">empezar</span>?
+            {content.contact.titleStart}{" "}
+            <span className="text-accent">{content.contact.titleHighlight}</span>
+            {content.contact.titleEnd}
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">
-            Conversemos sobre tu próximo proyecto. Nuestro equipo de ingenieros te brindará una
-            evaluación técnica y una cotización detallada sin compromiso.
+            {content.contact.text}
           </p>
           <ul className="mt-10 space-y-5">
             {items.map(({ icon: Icon, label, href }) => (
@@ -73,24 +74,24 @@ export default function Contact() {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className={labelCls}>Nombre completo</label>
-                <input id="name" name="name" required placeholder="Tu nombre" className={inputCls} />
+                <label htmlFor="name" className={labelCls}>{content.contact.form.name}</label>
+                <input id="name" name="name" required placeholder={content.contact.form.namePlaceholder} className={inputCls} />
               </div>
               <div>
-                <label htmlFor="phone" className={labelCls}>Teléfono</label>
+                <label htmlFor="phone" className={labelCls}>{content.contact.form.phone}</label>
                 <input
                   id="phone"
                   name="phone"
                   type="tel"
                   required
-                  placeholder="999 999 999"
+                  placeholder={content.contact.form.phonePlaceholder}
                   className={inputCls}
                 />
               </div>
             </div>
 
             <div className="mt-5">
-              <label htmlFor="type" className={labelCls}>Tipo de proyecto</label>
+              <label htmlFor="type" className={labelCls}>{content.contact.form.type}</label>
               <div className="relative">
                 <select id="type" name="type" className={`${inputCls} appearance-none pr-10`}>
                   {projectTypes.map((t) => (
@@ -102,13 +103,13 @@ export default function Contact() {
             </div>
 
             <div className="mt-5">
-              <label htmlFor="message" className={labelCls}>Mensaje</label>
+              <label htmlFor="message" className={labelCls}>{content.contact.form.message}</label>
               <textarea
                 id="message"
                 name="message"
                 rows={4}
                 required
-                placeholder="Cuéntanos brevemente sobre tu proyecto"
+                placeholder={content.contact.form.messagePlaceholder}
                 className={`${inputCls} resize-none`}
               />
             </div>
@@ -117,12 +118,12 @@ export default function Contact() {
               type="submit"
               className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-navy-700 sm:w-auto sm:min-w-56"
             >
-              Enviar solicitud
+              {content.contact.form.button}
               <Send className="h-4 w-4" />
             </button>
             {sent && (
               <p className="mt-4 text-sm font-medium text-accent-600" role="status">
-                ¡Gracias! Te responderemos a la brevedad.
+                {content.contact.form.success}
               </p>
             )}
           </form>

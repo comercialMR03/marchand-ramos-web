@@ -1,10 +1,10 @@
-import { site } from "@/lib/site";
+import { content, site } from "@/lib/site";
 import { WhatsAppIcon } from "./icons";
 
 export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hola, quisiera información sobre sus servicios.")}`}
+      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(content.whatsappButton.message)}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
