@@ -10,16 +10,18 @@ export const site = {
   tagline: "Contratistas Generales",
   description:
     "Constructora peruana especializada en edificaciones, viviendas y obras civiles. Ingeniería precisa, plazos cumplidos y calidad garantizada.",
-  phone: "+51 999 999 999", // TODO: teléfono real
-  whatsapp: "51999999999", // TODO: número de WhatsApp sin + ni espacios
-  email: "contacto@marchandramos.pe", // TODO: correo real
-  address: "Lima, Perú", // TODO: dirección real
+  phone: "+51 615 74759",
+  whatsapp: "+51 615 74759",
+  email: " comercial@marchandgroup.pe",
+  address: "Calle Paita N 140, Pucallpa, Perú",
   hours: "Lun – Vie: 8:00 a 18:00 · Sáb: 8:00 a 13:00",
   year: 2026,
   social: {
-    facebook: "https://facebook.com/", // TODO
-    instagram: "https://instagram.com/", // TODO
-    linkedin: "https://linkedin.com/", // TODO
+    facebook:
+      "https://www.facebook.com/marchand.ramos.contratistas.generales.eirl?locale=es_LA",
+    instagram: "https://www.instagram.com/contratistas.mr/",
+    linkedin:
+      "https://www.linkedin.com/company/marchand-ramos-contratistas-generales/",
   },
 };
 
@@ -78,13 +80,12 @@ export const stats = [
   { value: 100, suffix: "%", label: "Compromiso con la seguridad" },
 ];
 
-// TODO: reemplazar por proyectos reales
 export const projects = [
   {
-    title: "Residencial Los Álamos",
+    title: "Residencia Yarinacocha",
     type: "Vivienda unifamiliar",
     place: "La Molina, Lima",
-    img: u("photo-1600585154340-be6161a56a0c", 900),
+    img: "/proyectos/residencia_yarinacocha/casa-moderna-esquina.webp",
   },
   {
     title: "Centro Empresarial Mirador",

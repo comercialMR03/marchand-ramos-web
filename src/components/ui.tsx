@@ -32,7 +32,8 @@ export function Reveal({
 
 /** Imagen con respaldo de marca si la foto no carga */
 export function SmartImage({ alt, className, ...props }: ImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = failedSrc === String(props.src);
   if (failed) {
     return (
       <div
@@ -44,7 +45,7 @@ export function SmartImage({ alt, className, ...props }: ImageProps) {
       </div>
     );
   }
-  return <Image alt={alt} className={className} onError={() => setFailed(true)} {...props} />;
+  return <Image alt={alt} className={className} onError={() => setFailedSrc(String(props.src))} {...props} />;
 }
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
