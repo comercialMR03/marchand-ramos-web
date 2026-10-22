@@ -75,7 +75,7 @@ export const extraServices = [
 export const stats = [
   { value: 11, suffix: "+", label: "Años de experiencia" },
   { value: 120, suffix: "+", label: "Proyectos entregados" },
-  { value: 80, suffix: "+", label: "Clientes satisfechos" },
+  { value: 100, suffix: "%", label: "Clientes satisfechos" },
   { value: 100, suffix: "%", label: "Compromiso con la seguridad" },
 ];
 
@@ -167,7 +167,7 @@ export const content = {
   projects: {
     eyebrow: "Nuestro portafolio",
     title: "Obras que nos respaldan.",
-    cta: "Solicitar portafolio completo",
+    cta: "Ver más",
   },
   about: {
     eyebrow: "Nosotros",
