@@ -74,8 +74,8 @@ export const extraServices = [
 
 export const stats = [
   { value: 11, suffix: "+", label: "Años de experiencia" },
-  { value: 120, suffix: "+", label: "Proyectos entregados" },
   { value: 100, suffix: "%", label: "Clientes satisfechos" },
+  { value: 120, suffix: "+", label: "Proyectos entregados" },
   { value: 100, suffix: "%", label: "Compromiso con la seguridad" },
 ];
 
