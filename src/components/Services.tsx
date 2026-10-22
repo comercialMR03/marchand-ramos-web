@@ -1,12 +1,12 @@
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { content, extraServices, images, services } from "@/lib/site";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { content, images, services } from "@/lib/site";
 import { Eyebrow, Reveal, SmartImage } from "./ui";
 
 export default function Services() {
   return (
     <section id="servicios" className="relative bg-[#6c8cc2]">
       {/* Pestaña que sube hacia el hero */}
-      <div className="tab-trapezoid absolute -top-10 left-1/2 h-10 w-[46%] min-w-[260px] -translate-x-1/2 bg-[#6c8cc2]" />
+      <div className="tab-trapezoid absolute -top-10 left-1/2 h-10 w-[46%] min-w-65 -translate-x-1/2 bg-[#6c8cc2]" />
 
       {/* Fondo con foto */}
       <div className="absolute inset-0 overflow-hidden">
@@ -17,10 +17,10 @@ export default function Services() {
           sizes="100vw"
           className="object-cover opacity-20 md:mix-blend-luminosity"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#6c8cc2] via-[#7d9bcd]/80 to-[#90acd8]" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#6c8cc2] via-[#7d9bcd]/80 to-[#90acd8]" />
       </div>
 
-      <div className="relative mx-auto max-w-[1240px] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+      <div className="relative mx-auto max-w-310 px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-xl">
             <Eyebrow light>
@@ -48,11 +48,15 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.12}>
               <article className="cut-corner group flex h-full flex-col bg-mist p-8 transition duration-300 hover:-translate-y-1 hover:bg-white">
-                <span className="font-display text-3xl font-extrabold text-accent-600">{s.n}</span>
+                <span className="font-display text-3xl font-extrabold text-accent-600">
+                  {s.n}
+                </span>
                 <h3 className="mt-3 font-display text-xl font-bold leading-snug text-navy-900">
                   {s.title}
                 </h3>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-steel">{s.text}</p>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-steel">
+                  {s.text}
+                </p>
                 <a
                   href="#proyectos"
                   className="mt-8 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-accent-600"
@@ -65,7 +69,7 @@ export default function Services() {
           ))}
         </div>
 
-        <Reveal delay={0.2}>
+        {/* <Reveal delay={0.2}>
           <ul className="mt-10 flex flex-wrap gap-3">
             {extraServices.map((s) => (
               <li
@@ -77,7 +81,7 @@ export default function Services() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </Reveal> */}
       </div>
     </section>
   );

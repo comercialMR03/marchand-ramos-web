@@ -12,7 +12,7 @@ export const site = {
     "Constructora peruana especializada en edificaciones, viviendas y obras civiles. Ingeniería precisa, plazos cumplidos y calidad garantizada.",
   phone: "+51 615 74759",
   whatsapp: "+51 615 74759",
-  email: " comercial@marchandgroup.pe",
+  email: "comercial@marchandgroup.pe",
   address: "Calle Paita N 140, Pucallpa, Perú",
   hours: "Lun – Vie: 8:00 a 18:00 · Sáb: 8:00 a 13:00",
   year: 2026,
