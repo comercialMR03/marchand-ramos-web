@@ -7,12 +7,13 @@ import { Reveal } from "./ui";
 
 const inputCls =
   "w-full rounded-lg border border-transparent bg-[#f1f3f6] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-steel/70 focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15";
-const labelCls = "mb-2 block text-[11px] font-bold uppercase tracking-wider text-navy-900";
+const labelCls =
+  "mb-2 block text-[11px] font-bold uppercase tracking-wider text-navy-900";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
 
-  // Envía la solicitud por WhatsApp (no requiere backend)
+  // Envía la solicitud por correo (abre el programa de correo del visitante)
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
@@ -23,27 +24,37 @@ export default function Contact() {
       `• Tipo de proyecto: ${d.get("type")}`,
       `• Detalle: ${d.get("message")}`,
     ].join("\n");
-    window.open(`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+    const subject = `Solicitud de cotización - ${d.get("type")}`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
     setSent(true);
     e.currentTarget.reset();
   }
 
   const items = [
-    { icon: Phone, label: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
+    {
+      icon: Phone,
+      label: site.phone,
+      href: `tel:${site.phoneHref}`,
+    },
     { icon: Mail, label: site.email, href: `mailto:${site.email}` },
     { icon: MapPin, label: site.address },
     { icon: Clock, label: site.hours },
   ];
 
   return (
-    <section id="contacto" className="blueprint relative bg-navy-900 py-24 lg:py-28">
+    <section
+      id="contacto"
+      className="blueprint relative bg-navy-900 py-24 lg:py-28"
+    >
       <div className="pointer-events-none absolute bottom-0 left-0 h-96 w-96 hidden rounded-full bg-accent/10 blur-[120px] md:block" />
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 px-6 sm:px-10 lg:grid-cols-2 lg:px-16">
+      <div className="relative mx-auto grid max-w-310 items-center gap-14 px-6 sm:px-10 lg:grid-cols-2 lg:px-16">
         <Reveal>
           <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
             {content.contact.titleStart}{" "}
-            <span className="text-accent">{content.contact.titleHighlight}</span>
+            <span className="text-accent">
+              {content.contact.titleHighlight}
+            </span>
             {content.contact.titleEnd}
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">
@@ -53,10 +64,13 @@ export default function Contact() {
             {items.map(({ icon: Icon, label, href }) => (
               <li key={label} className="flex items-center gap-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 text-accent ring-1 ring-white/10">
-                  <Icon className="h-[18px] w-[18px]" />
+                  <Icon className="h-4.5 w-4.5" />
                 </span>
                 {href ? (
-                  <a href={href} className="text-white/90 transition hover:text-accent">
+                  <a
+                    href={href}
+                    className="text-white/90 transition hover:text-accent"
+                  >
                     {label}
                   </a>
                 ) : (
@@ -74,11 +88,21 @@ export default function Contact() {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className={labelCls}>{content.contact.form.name}</label>
-                <input id="name" name="name" required placeholder={content.contact.form.namePlaceholder} className={inputCls} />
+                <label htmlFor="name" className={labelCls}>
+                  {content.contact.form.name}
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  required
+                  placeholder={content.contact.form.namePlaceholder}
+                  className={inputCls}
+                />
               </div>
               <div>
-                <label htmlFor="phone" className={labelCls}>{content.contact.form.phone}</label>
+                <label htmlFor="phone" className={labelCls}>
+                  {content.contact.form.phone}
+                </label>
                 <input
                   id="phone"
                   name="phone"
@@ -91,9 +115,15 @@ export default function Contact() {
             </div>
 
             <div className="mt-5">
-              <label htmlFor="type" className={labelCls}>{content.contact.form.type}</label>
+              <label htmlFor="type" className={labelCls}>
+                {content.contact.form.type}
+              </label>
               <div className="relative">
-                <select id="type" name="type" className={`${inputCls} appearance-none pr-10`}>
+                <select
+                  id="type"
+                  name="type"
+                  className={`${inputCls} appearance-none pr-10`}
+                >
                   {projectTypes.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
@@ -103,7 +133,9 @@ export default function Contact() {
             </div>
 
             <div className="mt-5">
-              <label htmlFor="message" className={labelCls}>{content.contact.form.message}</label>
+              <label htmlFor="message" className={labelCls}>
+                {content.contact.form.message}
+              </label>
               <textarea
                 id="message"
                 name="message"
@@ -122,7 +154,10 @@ export default function Contact() {
               <Send className="h-4 w-4" />
             </button>
             {sent && (
-              <p className="mt-4 text-sm font-medium text-accent-600" role="status">
+              <p
+                className="mt-4 text-sm font-medium text-accent-600"
+                role="status"
+              >
                 {content.contact.form.success}
               </p>
             )}
