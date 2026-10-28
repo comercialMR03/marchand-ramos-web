@@ -9,7 +9,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   return (
-    <section id="inicio" className="relative isolate overflow-hidden bg-navy-900">
+    <section
+      id="inicio"
+      className="relative isolate overflow-hidden bg-navy-900"
+    >
       {/* Imagen del edificio */}
       <motion.div
         initial={{ scale: 1.06 }}
@@ -25,14 +28,14 @@ export default function Hero() {
           sizes="(min-width: 1024px) 64vw, 100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/70 to-navy-900/10 lg:via-navy-900/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-navy-900/40" />
+        <div className="absolute inset-0 bg-linear-to-r from-navy-900 via-navy-900/70 to-navy-900/10 lg:via-navy-900/30" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy-900/80 via-transparent to-navy-900/40" />
       </motion.div>
 
       {/* Brillo celeste */}
-      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[420px] w-[420px] hidden rounded-full bg-accent/20 blur-[120px] md:block" />
+      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-105 w-105 hidden rounded-full bg-accent/20 blur-[120px] md:block" />
 
-      <div className="mx-auto flex min-h-[640px] max-w-[1240px] flex-col justify-center px-6 pb-32 pt-36 sm:min-h-[720px] sm:px-10 lg:min-h-[780px] lg:px-16">
+      <div className="mx-auto flex min-h-160 max-w-310 flex-col justify-center px-6 pb-32 pt-36 sm:min-h-180 sm:px-10 lg:min-h-195 lg:px-16">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -50,7 +53,7 @@ export default function Hero() {
           className="max-w-2xl font-display text-[2.6rem] font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
         >
           {content.hero.titleStart}{" "}
-          <span className="bg-gradient-to-r from-accent to-accent-soft bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-accent to-accent-soft bg-clip-text text-transparent">
             {content.hero.titleHighlight}
           </span>
         </motion.h1>
@@ -95,8 +98,12 @@ export default function Hero() {
             <ShieldCheck className="h-6 w-6" />
           </span>
           <div>
-            <p className="font-display text-lg font-bold leading-none text-white">{content.hero.badgeTitle}</p>
-            <p className="mt-1 text-xs text-white/60">{content.hero.badgeText}</p>
+            <p className="font-display text-lg font-bold leading-none text-white">
+              {content.hero.badgeTitle}
+            </p>
+            <p className="mt-1 text-xs text-white/60">
+              {content.hero.badgeText}
+            </p>
           </div>
         </motion.div>
       </div>

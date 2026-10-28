@@ -25,7 +25,7 @@ export default function Navbar() {
           if (e.isIntersecting) setActive(`#${e.target.id}`);
         });
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-45% 0px -50% 0px" },
     );
     sections.forEach((s) => io.observe(s));
 
@@ -35,16 +35,32 @@ export default function Navbar() {
     };
   }, []);
 
+  // Bloquea el scroll de la página mientras el menú está abierto
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-5 sm:px-8 sm:pt-8">
       <nav
-        className={`mx-auto flex max-w-[1240px] items-center justify-between rounded-2xl border px-4 py-2 transition-[background-color,box-shadow,border-color] duration-300 sm:px-6 md:backdrop-blur-xl ${
+        className={`mx-auto flex max-w-310 items-center justify-between rounded-2xl border px-4 py-2 transition-[background-color,box-shadow,border-color] duration-300 sm:px-6 md:backdrop-blur-xl ${
           scrolled
             ? "border-white/70 bg-white shadow-lg shadow-navy-900/10 md:bg-white/95"
             : "border-white/60 bg-white shadow-xl shadow-navy-950/20 md:bg-white/90"
         }`}
       >
-        <a href="#inicio" className="shrink-0" aria-label="Marchand Ramos - Inicio">
+        <a
+          href="#inicio"
+          className="shrink-0"
+          aria-label="Marchand Ramos - Inicio"
+        >
           <Image
             src="/logo-horizontal.png"
             alt="Marchand Ramos Contratistas Generales"
@@ -61,7 +77,9 @@ export default function Navbar() {
               <a
                 href={l.href}
                 className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  active === l.href ? "text-brand" : "text-steel hover:text-brand"
+                  active === l.href
+                    ? "text-brand"
+                    : "text-steel hover:text-brand"
                 }`}
               >
                 {l.label}
@@ -96,10 +114,21 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            key="overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 -z-10 bg-navy-950/60 md:hidden"
+          />
+        )}
+        {open && (
+          <motion.div
+            key="menu"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mx-auto mt-2 max-w-[1240px] rounded-2xl border border-white/60 bg-white p-3 shadow-xl md:hidden"
+            className="mx-auto mt-2 max-w-310 rounded-2xl border border-white/60 bg-white p-3 shadow-xl md:hidden"
           >
             {navLinks.map((l) => (
               <a

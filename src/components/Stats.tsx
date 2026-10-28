@@ -21,17 +21,13 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
     return () => controls.stop();
   }, [inView, value, suffix]);
 
-  return (
-    <span ref={ref}>
-      0{suffix}
-    </span>
-  );
+  return <span ref={ref}>0{suffix}</span>;
 }
 
 export default function Stats() {
   return (
-    <section className="blueprint relative mt-5 bg-navy-900">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-2 gap-y-10 px-6 py-14 sm:px-10 md:grid-cols-4 lg:px-16">
+    <section className="blueprint relative bg-navy-900 sm:mt-5">
+      <div className="mx-auto grid max-w-310 grid-cols-2 gap-y-10 px-6 py-14 sm:px-10 md:grid-cols-4 lg:px-16">
         {stats.map((s, i) => (
           <div
             key={s.label}
