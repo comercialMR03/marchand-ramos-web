@@ -15,7 +15,7 @@ const layout = [
 export default function Projects() {
   return (
     <section id="proyectos" className="relative bg-white py-24 lg:py-28">
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-310 px-6 sm:px-10 lg:px-16">
         <Reveal className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">
             {content.projects.eyebrow}
@@ -28,21 +28,27 @@ export default function Projects() {
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12">
           {projects.map((p, i) => (
-            <Reveal key={p.title} delay={(i % 3) * 0.1} className={`${layout[i]} h-64`}>
+            <Reveal
+              key={p.title}
+              delay={(i % 3) * 0.1}
+              className={`${layout[i]} h-64`}
+            >
               <article className="group relative h-full overflow-hidden rounded-2xl bg-navy-800">
                 <SmartImage
                   src={p.img}
                   alt={p.title}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  className={`object-cover ${p.posMobile ?? ""} md:object-center transition duration-700 group-hover:scale-105`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100" />
+                <div className="absolute inset-0 bg-linear-to-t from-navy-950/90 via-navy-950/20 to-transparent opacity-80 transition duration-500 group-hover:opacity-100" />
                 <div className="absolute inset-x-0 bottom-0 translate-y-2 p-5 transition duration-500 group-hover:translate-y-0">
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
                     {p.type}
                   </p>
-                  <h3 className="mt-1 font-display text-lg font-bold text-white">{p.title}</h3>
+                  <h3 className="mt-1 font-display text-lg font-bold text-white">
+                    {p.title}
+                  </h3>
                   <p className="mt-1 flex items-center gap-1 text-xs text-white/70 opacity-0 transition duration-500 group-hover:opacity-100">
                     <MapPin className="h-3.5 w-3.5" />
                     {p.place}

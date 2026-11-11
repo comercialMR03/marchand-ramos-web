@@ -109,12 +109,14 @@ export const projects = [
     type: "Hospedaje",
     place: "Coronel Portillo, Pucallpa",
     img: "/proyectos/alma/alma.webp",
+    posMobile: "object-[50%_25%]",
   },
   {
     title: "Mejoramiento de Comedor",
     type: "Edificación comercial",
     place: "Padre Abad, Pucallpa",
     img: "/proyectos/comedor-Unu/comedor-unu.webp",
+    posMobile: "object-[25%_50%]",
   },
 ];
 
