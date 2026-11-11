@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { content, projects } from "@/lib/site";
 import { Reveal, SmartImage } from "./ui";
+import { ROUTES } from "@/lib/routes";
 
 // Distribución tipo mosaico (igual que el modelo)
 const layout = [
@@ -29,11 +31,14 @@ export default function Projects() {
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12">
           {projects.map((p, i) => (
             <Reveal
-              key={p.title}
+              key={p.slug}
               delay={(i % 3) * 0.1}
               className={`${layout[i]} h-64`}
             >
-              <article className="group relative h-full overflow-hidden rounded-2xl bg-navy-800">
+              <Link
+                href={ROUTES.project(p.slug)}
+                className="group relative block h-full overflow-hidden rounded-2xl bg-navy-800"
+              >
                 <SmartImage
                   src={p.img}
                   alt={p.title}
@@ -57,19 +62,19 @@ export default function Projects() {
                 {i < 3 && (
                   <span className="tab-trapezoid absolute bottom-0 left-1/2 hidden h-3 w-24 -translate-x-1/2 bg-white md:block" />
                 )}
-              </article>
+              </Link>
             </Reveal>
           ))}
         </div>
 
         <Reveal className="mt-14 text-center">
-          <a
-            href="#contacto"
+          <Link
+            href={ROUTES.projects}
             className="group inline-flex items-center gap-3 rounded-lg bg-navy-900 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand"
           >
             {content.projects.cta}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

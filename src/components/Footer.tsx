@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { content, navLinks, services, site } from "@/lib/site";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./icons";
 
@@ -11,7 +12,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy-950 text-white">
-      <div className="mx-auto grid max-w-[1240px] gap-12 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-16">
+      <div className="mx-auto grid max-w-310 gap-12 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-16">
         <div>
           <Image
             src="/logo-horizontal-white.png"
@@ -40,29 +41,45 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.18em]">{content.footer.servicesTitle}</h3>
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em]">
+            {content.footer.servicesTitle}
+          </h3>
           <ul className="mt-5 space-y-3 text-sm text-white/60">
             {services.map((s) => (
               <li key={s.n}>
-                <a href="#servicios" className="transition hover:text-accent">{s.title}</a>
+                <Link
+                  href="/#servicios"
+                  className="transition hover:text-accent"
+                >
+                  {s.title}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.18em]">{content.footer.companyTitle}</h3>
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em]">
+            {content.footer.companyTitle}
+          </h3>
           <ul className="mt-5 space-y-3 text-sm text-white/60">
             {navLinks.slice(1).map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="transition hover:text-accent">{l.label}</a>
+                <Link
+                  href={`/${l.href}`}
+                  className="transition hover:text-accent"
+                >
+                  {l.label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.18em]">{content.footer.contactTitle}</h3>
+          <h3 className="text-xs font-bold uppercase tracking-[0.18em]">
+            {content.footer.contactTitle}
+          </h3>
           <ul className="mt-5 space-y-3 text-sm text-white/60">
             <li>{site.phone}</li>
             <li>{site.email}</li>
@@ -72,7 +89,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-[1240px] px-6 py-6 text-center text-xs text-white/40 sm:px-10 lg:px-16">
+        <p className="mx-auto max-w-310 px-6 py-6 text-center text-xs text-white/40 sm:px-10 lg:px-16">
           © {site.year} {site.legalName}. {content.footer.rights}
         </p>
       </div>

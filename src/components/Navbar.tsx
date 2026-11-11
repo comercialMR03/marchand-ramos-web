@@ -1,15 +1,20 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { content, navLinks } from "@/lib/site";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const to = (h: string) => (pathname === "/" ? h : `/${h}`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#inicio");
+  const [active, setActive] = useState(
+    pathname.startsWith("/proyectos") ? "#proyectos" : "#inicio",
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -57,7 +62,7 @@ export default function Navbar() {
         }`}
       >
         <a
-          href="#inicio"
+          href={to("#inicio")}
           className="shrink-0"
           aria-label="Marchand Ramos - Inicio"
         >
@@ -75,7 +80,7 @@ export default function Navbar() {
           {navLinks.map((l) => (
             <li key={l.href}>
               <a
-                href={l.href}
+                href={to(l.href)}
                 className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                   active === l.href
                     ? "text-brand"
@@ -95,7 +100,7 @@ export default function Navbar() {
         </ul>
 
         <a
-          href="#contacto"
+          href={to("#contacto")}
           className="hidden rounded-lg bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-navy-700 md:inline-block"
         >
           {content.nav.cta}
@@ -133,7 +138,7 @@ export default function Navbar() {
             {navLinks.map((l) => (
               <a
                 key={l.href}
-                href={l.href}
+                href={to(l.href)}
                 onClick={() => setOpen(false)}
                 className={`block rounded-lg px-4 py-3 text-sm font-medium ${
                   active === l.href ? "bg-mist text-brand" : "text-steel"
@@ -143,7 +148,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#contacto"
+              href={to("#contacto")}
               onClick={() => setOpen(false)}
               className="mt-2 block rounded-lg bg-brand px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-white"
             >

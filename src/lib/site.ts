@@ -79,32 +79,66 @@ export const stats = [
   { value: 100, suffix: "%", label: "Compromiso con la seguridad" },
 ];
 
-export const projects = [
+export type Project = {
+  slug: string;
+  title: string;
+  type: string;
+  place: string;
+  img: string;
+  posMobile?: string;
+  status: "terminado" | "ejecucion";
+  progress?: number; // 0-100, solo para "ejecucion"
+  client?: string;
+  workName?: string;
+  amount?: string;
+  contractDate?: string;
+  receptionDate?: string;
+  gallery?: string[];
+};
+
+export const projects: Project[] = [
   {
-    title: "Residencia ",
+    slug: "residencia-yarinacocha",
+    status: "terminado",
+    title: "Residencia Yarinacocha",
     type: "Vivienda unifamiliar",
     place: "Yarinacocha, Pucallpa",
     img: "/proyectos/residencia_yarinacocha/casa-moderna-esquina.webp",
   },
   {
+    slug: "taller-maestranza",
+    status: "terminado",
     title: "Taller de Maestranza",
     type: "Edificación comercial",
     place: "Callería, Pucallpa",
     img: "/proyectos/taller-maestranza/taller-maestranza.webp",
   },
   {
+    slug: "mejoramiento-urbano",
+    status: "terminado",
     title: "Mejoramiento Urbano",
     type: "Obra civil",
     place: "Maynas, Loreto",
     img: "/proyectos/mejoramiento-urbano/mejoramiento-urbano.webp",
   },
   {
+    slug: "huambra",
+    status: "terminado",
     title: "Implementación",
     type: "Acabados y remodelación",
     place: "Coronel Portillo, Pucallpa",
     img: "/proyectos/huambra/huambra.webp",
+    client: "HUAMBRA SAC",
+    workName:
+      'Implementación del Local Comercial "Huambra" - Real Plaza - Pucallpa, Yarinacocha - Coronel Portillo.',
+    amount: "S/ 25,000.00",
+    contractDate: "17/07/2018",
+    receptionDate: "01/08/2018",
+    gallery: ["/proyectos/huambra/huambra.webp"], // agrega aquí las demás fotos
   },
   {
+    slug: "alma-host",
+    status: "terminado",
     title: "Alma Host",
     type: "Hospedaje",
     place: "Coronel Portillo, Pucallpa",
@@ -112,6 +146,8 @@ export const projects = [
     posMobile: "object-[50%_25%]",
   },
   {
+    slug: "mejoramiento-comedor-unu",
+    status: "terminado",
     title: "Mejoramiento de Comedor",
     type: "Edificación comercial",
     place: "Padre Abad, Pucallpa",
@@ -171,6 +207,19 @@ export const content = {
     title: "Obras que nos respaldan.",
     cta: "Ver más",
   },
+  projectsPage: {
+    eyebrow: "Portafolio",
+    title: "Nuestros proyectos",
+    text: "Obras entregadas y proyectos en ejecución en la región.",
+    all: "Todos",
+    done: "Terminados",
+    running: "En ejecución",
+    back: "Todos los proyectos",
+    sheet: "Ficha técnica",
+    gallery: "Galería",
+    next: "Siguiente proyecto",
+    cta: "Cotiza tu proyecto",
+  },
   about: {
     eyebrow: "Nosotros",
     title: "Ingeniería peruana con visión de futuro.",
@@ -219,3 +268,6 @@ export const content = {
     rights: "Todos los derechos reservados.",
   },
 };
+
+export const getProject = (slug: string) =>
+  projects.find((p) => p.slug === slug);
