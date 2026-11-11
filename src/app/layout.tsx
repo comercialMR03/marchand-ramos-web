@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Cormorant_Garamond, Inter, Montserrat } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -12,6 +12,11 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -37,7 +42,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${inter.variable} ${montserrat.variable} antialiased`}>
+    <html
+      lang="es"
+      className={`${inter.variable} ${montserrat.variable} ${cormorant.variable} antialiased`}
+    >
       <body className="min-h-screen font-sans">{children}</body>
     </html>
   );

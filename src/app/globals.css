@@ -15,6 +15,7 @@
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-montserrat);
+  --font-serif: var(--font-cormorant);
 }
 
 html {
@@ -29,7 +30,13 @@ body {
 
 /* Tarjeta con esquina recortada (como el modelo) */
 .cut-corner {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 44px),
+    calc(100% - 44px) 100%,
+    0 100%
+  );
 }
 
 /* Pestaña trapezoidal entre hero y servicios */
@@ -39,14 +46,18 @@ body {
 
 /* Fondo tipo plano/blueprint (solo desde tablet: en celular cuesta mucho redibujarlo) */
 @media (min-width: 768px) {
-.blueprint {
-  background-image:
-    linear-gradient(rgba(41, 171, 226, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(41, 171, 226, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(41, 171, 226, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(41, 171, 226, 0.035) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-}
+  .blueprint {
+    background-image:
+      linear-gradient(rgba(41, 171, 226, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(41, 171, 226, 0.07) 1px, transparent 1px),
+      linear-gradient(rgba(41, 171, 226, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(41, 171, 226, 0.035) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      120px 120px,
+      24px 24px,
+      24px 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
