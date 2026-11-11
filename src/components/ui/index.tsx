@@ -41,16 +41,29 @@ export function SmartImage({ alt, className, ...props }: ImageProps) {
       <div
         role="img"
         aria-label={alt}
-        className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br from-navy-800 via-brand to-accent-600 ${className ?? ""}`}
+        className={`absolute inset-0 flex items-center justify-center bg-linear-to-br from-navy-800 via-brand to-accent-600 ${className ?? ""}`}
       >
         <Building2 className="h-12 w-12 text-white/40" strokeWidth={1.25} />
       </div>
     );
   }
-  return <Image alt={alt} className={className} onError={() => setFailedSrc(String(props.src))} {...props} />;
+  return (
+    <Image
+      alt={alt}
+      className={className}
+      onError={() => setFailedSrc(String(props.src))}
+      {...props}
+    />
+  );
 }
 
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+export function Eyebrow({
+  children,
+  light = false,
+}: {
+  children: ReactNode;
+  light?: boolean;
+}) {
   return (
     <p
       className={`mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${

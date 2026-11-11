@@ -1,6 +1,6 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import ProjectsGrid from "@/components/ProjectsGrid";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import ProjectsGrid from "@/components/projects/ProjectsGrid";
 import { Eyebrow } from "@/components/ui";
 import { content, site } from "@/lib/site";
 

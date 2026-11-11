@@ -1,12 +1,12 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Stats from "@/components/Stats";
-import Projects from "@/components/Projects";
-import About from "@/components/About";
-import Testimonial from "@/components/Testimonial";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Hero from "@/components/home/Hero";
+import Services from "@/components/home/Services";
+import Stats from "@/components/home/Stats";
+import Projects from "@/components/home/Projects";
+import About from "@/components/home/About";
+import Testimonial from "@/components/home/Testimonial";
+import Contact from "@/components/home/Contact";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (

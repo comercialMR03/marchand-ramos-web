@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { MapPin } from "lucide-react";
 import { content, projects } from "@/lib/site";
-import { Reveal, SmartImage } from "./ui";
+import { Reveal, SmartImage } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
 
 type Filter = "all" | "terminado" | "ejecucion";

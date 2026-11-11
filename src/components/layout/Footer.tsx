@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { content, navLinks, services, site } from "@/lib/site";
-import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./icons";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedinIcon,
+} from "@/components/ui/icons";
 
 export default function Footer() {
   const socials = [

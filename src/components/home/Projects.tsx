@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { content, projects } from "@/lib/site";
-import { Reveal, SmartImage } from "./ui";
+import { Reveal, SmartImage } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
 
 // Distribución tipo mosaico (igual que el modelo)

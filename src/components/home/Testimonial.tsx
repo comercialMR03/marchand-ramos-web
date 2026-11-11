@@ -1,5 +1,5 @@
 import { content, images, testimonial } from "@/lib/site";
-import { Reveal, SmartImage } from "./ui";
+import { Reveal, SmartImage } from "@/components/ui";
 
 export default function Testimonial() {
   return (

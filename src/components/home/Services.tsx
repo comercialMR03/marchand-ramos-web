@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { content, images, services } from "@/lib/site";
-import { Eyebrow, Reveal, SmartImage } from "./ui";
+import { Eyebrow, Reveal, SmartImage } from "@/components/ui";
 
 export default function Services() {
   return (

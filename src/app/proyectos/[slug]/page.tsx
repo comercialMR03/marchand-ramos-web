@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { Eyebrow, Reveal, SmartImage } from "@/components/ui";
+import { ArrowLeft, ArrowRight, Check, MapPin } from "lucide-react";
+import ProjectUpdates from "@/components/projects/ProjectUpdates";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import ProjectGallery from "@/components/projects/ProjectGallery";
+import { Eyebrow, Reveal } from "@/components/ui";
 import { content, getProject, projects, site } from "@/lib/site";
 import { ROUTES } from "@/lib/routes";
 
@@ -39,106 +41,109 @@ export default async function ProyectoPage({
     ["Fecha de contrato", p.contractDate],
     ["Fecha de recepción", p.receptionDate],
   ].filter(([, v]) => v);
-  const photos = p.gallery ?? [p.img];
+  // Foto principal primero + galería, sin repetidas
+  const photos = Array.from(new Set([p.img, ...(p.gallery ?? [])]));
 
   return (
     <>
       <Navbar />
-      <main>
-        <section className="blueprint relative bg-navy-900 pb-40 pt-40 lg:pb-48">
-          <div className="mx-auto max-w-310 px-6 sm:px-10 lg:px-16">
-            <Link
-              href={ROUTES.projects}
-              className="inline-flex items-center gap-2 text-sm text-white/70 transition hover:text-accent"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              {t.back}
-            </Link>
-            <div className="mt-8">
-              <Eyebrow light>{p.type}</Eyebrow>
-              <h1 className="font-display text-4xl font-bold text-white sm:text-5xl">
-                {p.title}
-              </h1>
-              <p className="mt-4 text-white/70">{p.place}</p>
-            </div>
-          </div>
-        </section>
+      <main className="bg-white">
+        <section className="mx-auto max-w-310 px-6 pb-20 pt-32 sm:px-10 sm:pt-40 lg:px-16">
+          <Link
+            href={ROUTES.projects}
+            className="inline-flex items-center gap-2 text-sm text-steel transition hover:text-brand"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {t.back}
+          </Link>
 
-        <section className="bg-white pb-24">
-          <div className="mx-auto -mt-28 max-w-310 px-6 sm:px-10 lg:-mt-36 lg:px-16">
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+            {/* Izquierda: carrusel */}
             <Reveal>
-              <div className="relative aspect-video overflow-hidden rounded-3xl bg-navy-800 shadow-2xl shadow-navy-950/30">
-                <SmartImage
-                  src={p.img}
-                  alt={p.title}
-                  fill
-                  preload
-                  sizes="(min-width: 1240px) 1240px, 100vw"
-                  className="object-cover"
-                />
-              </div>
+              <ProjectGallery photos={photos} alt={p.title} />
             </Reveal>
 
-            {rows.length > 0 && (
-              <Reveal delay={0.1}>
-                <div className="mt-8 rounded-3xl bg-navy-900 p-7 sm:p-10">
-                  <h2 className="font-display text-xl font-bold text-white">
-                    {t.sheet}
-                  </h2>
-                  <span className="mt-3 block h-1 w-12 rounded-full bg-accent" />
-                  <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-[auto_1fr]">
-                    {rows.map(([label, value]) => (
-                      <div key={label} className="contents">
-                        <dt className="text-sm font-medium text-white/50">
-                          {label}
-                        </dt>
-                        <dd className="font-semibold text-white">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </Reveal>
-            )}
+            {/* Derecha: ficha */}
+            <Reveal delay={0.1} className="flex flex-col">
+              <Eyebrow>{p.type}</Eyebrow>
+              <h1 className="font-display text-3xl font-bold text-navy-900 sm:text-4xl">
+                {p.title}
+              </h1>
+              <p className="mt-3 flex items-center gap-1.5 text-sm text-steel">
+                <MapPin className="h-4 w-4 text-accent-600" />
+                {p.place}
+              </p>
 
-            {photos.length > 1 && (
-              <div className="mt-16">
-                <h2 className="font-display text-2xl font-bold text-navy-900">
-                  {t.gallery}
-                </h2>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {photos.map((src) => (
+              {p.status === "ejecucion" ? (
+                <div className="mt-6">
+                  <div className="flex items-end justify-between">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-600">
+                      {p.progressDate
+                        ? `${t.progressAt} ${p.progressDate}`
+                        : t.progress}
+                    </span>
+                    <span className="font-display text-2xl font-bold text-navy-900">
+                      {p.progress ?? 0}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-navy-900/10">
                     <div
-                      key={src}
-                      className="relative aspect-4/3 overflow-hidden rounded-2xl bg-navy-800"
-                    >
-                      <SmartImage
-                        src={src}
-                        alt={p.title}
-                        fill
-                        sizes="(min-width: 1024px) 33vw, 50vw"
-                        className="object-cover"
-                      />
+                      className="h-full rounded-full bg-accent"
+                      style={{ width: `${p.progress ?? 0}%` }}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+                  <Check className="h-3.5 w-3.5 text-accent" />
+                  {t.delivered}
+                </span>
+              )}
+
+              {rows.length > 0 && (
+                <dl className="mt-8 space-y-5 border-t border-navy-900/10 pt-8">
+                  {rows.map(([label, value]) => (
+                    <div key={label}>
+                      <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-600">
+                        {label}
+                      </dt>
+                      <dd className="mt-1 font-medium leading-relaxed text-navy-900">
+                        {value}
+                      </dd>
                     </div>
                   ))}
-                </div>
-              </div>
-            )}
+                </dl>
+              )}
 
-            <div className="mt-16 flex flex-col items-center justify-between gap-5 border-t border-navy-900/10 pt-10 sm:flex-row">
-              <Link
-                href={ROUTES.project(next.slug)}
-                className="group inline-flex items-center gap-3 text-sm font-bold uppercase tracking-wider text-navy-900 transition hover:text-brand"
-              >
-                {t.next}: {next.title}
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </Link>
-              <a
-                href={ROUTES.contact}
-                className="rounded-lg bg-navy-900 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand"
-              >
-                {t.cta}
-              </a>
-            </div>
+              <div className="mt-auto pt-10">
+                <Link
+                  href={ROUTES.contact}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-navy-900 px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand"
+                >
+                  {t.cta}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+
+          {p.updates && p.updates.length > 0 && (
+            <ProjectUpdates
+              updates={p.updates}
+              done={p.status === "terminado"}
+              title={p.title}
+            />
+          )}
+
+          {/* Siguiente proyecto */}
+          <div className="mt-16 flex justify-end border-t border-navy-900/10 pt-8">
+            <Link
+              href={ROUTES.project(next.slug)}
+              className="group inline-flex items-center gap-3 text-sm font-bold uppercase tracking-wider text-navy-900 transition hover:text-brand"
+            >
+              {t.next}: {next.title}
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            </Link>
           </div>
         </section>
       </main>

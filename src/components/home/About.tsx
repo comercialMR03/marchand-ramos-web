@@ -1,14 +1,17 @@
 import Image from "next/image";
 import { CircleCheck, Eye, Target } from "lucide-react";
 import { content, images, values } from "@/lib/site";
-import { Eyebrow, Reveal, SmartImage } from "./ui";
+import { Eyebrow, Reveal, SmartImage } from "@/components/ui";
 
 export default function About() {
   return (
-    <section id="nosotros" className="relative overflow-hidden bg-mist py-24 lg:py-28">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-16 px-6 sm:px-10 lg:grid-cols-2 lg:px-16">
+    <section
+      id="nosotros"
+      className="relative overflow-hidden bg-mist py-24 lg:py-28"
+    >
+      <div className="mx-auto grid max-w-310 items-center gap-16 px-6 sm:px-10 lg:grid-cols-2 lg:px-16">
         <Reveal className="relative">
-          <div className="relative h-[420px] overflow-hidden rounded-3xl sm:h-[520px]">
+          <div className="relative h-105 overflow-hidden rounded-3xl sm:h-130">
             <SmartImage
               src={images.about}
               alt="Obra en construcción con grúa"
@@ -16,7 +19,7 @@ export default function About() {
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/50 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-navy-900/50 to-transparent" />
           </div>
           <div className="absolute -bottom-8 right-4 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-2xl shadow-navy-900/15 sm:-right-6">
             <Image
@@ -27,8 +30,12 @@ export default function About() {
               className="h-14 w-auto"
             />
             <div>
-              <p className="font-display text-3xl font-extrabold text-brand">{content.about.badgeValue}</p>
-              <p className="text-xs font-medium text-steel">{content.about.badgeText}</p>
+              <p className="font-display text-3xl font-extrabold text-brand">
+                {content.about.badgeValue}
+              </p>
+              <p className="text-xs font-medium text-steel">
+                {content.about.badgeText}
+              </p>
             </div>
           </div>
         </Reveal>
@@ -40,13 +47,18 @@ export default function About() {
           </h2>
           <p className="mt-6 text-base leading-relaxed text-steel">
             {content.about.textStart}{" "}
-            <strong className="text-navy-900">{content.about.textHighlight}</strong>{" "}
+            <strong className="text-navy-900">
+              {content.about.textHighlight}
+            </strong>{" "}
             {content.about.text}
           </p>
 
           <ul className="mt-8 space-y-3">
             {values.map((v) => (
-              <li key={v} className="flex items-start gap-3 text-sm font-medium text-navy-900">
+              <li
+                key={v}
+                className="flex items-start gap-3 text-sm font-medium text-navy-900"
+              >
                 <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-600" />
                 {v}
               </li>
@@ -56,14 +68,18 @@ export default function About() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-navy-900/10 bg-white p-6">
               <Target className="h-6 w-6 text-accent-600" />
-              <h3 className="mt-3 font-display font-bold text-navy-900">{content.about.missionTitle}</h3>
+              <h3 className="mt-3 font-display font-bold text-navy-900">
+                {content.about.missionTitle}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-steel">
                 {content.about.mission}
               </p>
             </div>
             <div className="rounded-2xl border border-navy-900/10 bg-white p-6">
               <Eye className="h-6 w-6 text-accent-600" />
-              <h3 className="mt-3 font-display font-bold text-navy-900">{content.about.visionTitle}</h3>
+              <h3 className="mt-3 font-display font-bold text-navy-900">
+                {content.about.visionTitle}
+              </h3>
               <p className="mt-2 text-sm leading-relaxed text-steel">
                 {content.about.vision}
               </p>

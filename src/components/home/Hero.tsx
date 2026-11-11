@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { content, images } from "@/lib/site";
-import { SmartImage } from "./ui";
+import { SmartImage } from "@/components/ui";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 

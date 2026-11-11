@@ -79,6 +79,13 @@ export const stats = [
   { value: 100, suffix: "%", label: "Compromiso con la seguridad" },
 ];
 
+export type ProjectUpdate = {
+  date: string; // "Agosto 2026" o "30/08/2026"
+  stage: string; // "Sótano 3", "Estructura", "Acabados"...
+  text: string; // descripción corta del trabajo
+  photos: string[]; // 1 (panorámica) o 2 fotos
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -94,6 +101,8 @@ export type Project = {
   contractDate?: string;
   receptionDate?: string;
   gallery?: string[];
+  progressDate?: string; // fecha del último avance, solo "ejecucion"
+  updates?: ProjectUpdate[]; // línea de tiempo de la obra
 };
 
 export const projects: Project[] = [
@@ -127,14 +136,37 @@ export const projects: Project[] = [
     title: "Implementación",
     type: "Acabados y remodelación",
     place: "Coronel Portillo, Pucallpa",
-    img: "/proyectos/huambra/huambra.webp",
+    img: "/proyectos/huambra/huambra-2.webp",
     client: "HUAMBRA SAC",
     workName:
       'Implementación del Local Comercial "Huambra" - Real Plaza - Pucallpa, Yarinacocha - Coronel Portillo.',
     amount: "S/ 25,000.00",
     contractDate: "17/07/2018",
     receptionDate: "01/08/2018",
-    gallery: ["/proyectos/huambra/huambra.webp"], // agrega aquí las demás fotos
+    gallery: [
+      "/proyectos/huambra/huambra.webp",
+      "/proyectos/huambra/huambra-2.webp",
+      "/proyectos/huambra/huambra-3.webp",
+      "/proyectos/huambra/huambra-4.webp",
+      "/proyectos/huambra/huambra-5.webp",
+    ],
+    updates: [
+      {
+        date: "Julio 2018",
+        stage: "Instalaciones",
+        text: "Montaje de mobiliario y exhibidores",
+        photos: [
+          "/proyectos/huambra/huambra-3.webp",
+          "/proyectos/huambra/huambra-4.webp",
+        ],
+      },
+      {
+        date: "Agosto 2018",
+        stage: "Entrega",
+        text: "Vista general del local terminado",
+        photos: ["/proyectos/huambra/huambra.webp"],
+      },
+    ],
   },
   {
     slug: "alma-host",
@@ -219,6 +251,16 @@ export const content = {
     gallery: "Galería",
     next: "Siguiente proyecto",
     cta: "Cotiza tu proyecto",
+    prevPhoto: "Foto anterior",
+    nextPhoto: "Foto siguiente",
+    viewPhoto: "Ver foto",
+    updatesRunning: "Avance de obra",
+    updatesDone: "Proceso constructivo",
+    progress: "Avance",
+    progressAt: "Avance al",
+    delivered: "Obra entregada",
+    progressFull: "Avance de obra al",
+    home: "Ir al inicio",
   },
   about: {
     eyebrow: "Nosotros",
