@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { content, projects, type Project } from "@/lib/site";
 import { Reveal, SmartImage } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
@@ -99,7 +99,7 @@ export default function ProjectsGrid() {
 
                 {/* Texto */}
                 <Reveal delay={0.1}>
-                  <p className="font-serif text-5xl font-light leading-none text-accent lg:text-6xl">
+                  <p className="font-serif text-5xl font-light leading-none text-accent lining-nums lg:text-6xl">
                     {pad(i + 1)}
                   </p>
                   <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-600">
@@ -108,7 +108,11 @@ export default function ProjectsGrid() {
                   <h2 className="mt-3 font-serif text-4xl leading-tight text-navy-900 lg:text-5xl">
                     {p.title}
                   </h2>
-                  <p className="mt-3 text-xs uppercase tracking-[0.14em] text-steel sm:text-sm">
+                  <p className="mt-3 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-steel sm:text-sm">
+                    <MapPin
+                      className="h-3.5 w-3.5 shrink-0 text-accent"
+                      strokeWidth={1.5}
+                    />
                     {p.place}
                     {p.year && ` · ${p.year}`}
                   </p>
