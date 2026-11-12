@@ -93,6 +93,7 @@ export type Project = {
   place: string;
   img: string;
   posMobile?: string;
+  ratio?: "standard" | "portrait" | "wide"; // forma de la foto; sin valor = panorámica 16:9
   status: "terminado" | "ejecucion";
   progress?: number; // 0-100, solo para "ejecucion"
   client?: string;
@@ -101,6 +102,7 @@ export type Project = {
   contractDate?: string;
   receptionDate?: string;
   gallery?: string[];
+  year?: string; // año de la obra, ej. "2018"
   progressDate?: string; // fecha del último avance, solo "ejecucion"
   updates?: ProjectUpdate[]; // línea de tiempo de la obra
 };
@@ -113,6 +115,8 @@ export const projects: Project[] = [
     type: "Vivienda unifamiliar",
     place: "Yarinacocha, Pucallpa",
     img: "/proyectos/residencia_yarinacocha/casa-moderna-esquina.webp",
+    ratio: "standard",
+    year: "2018",
   },
   {
     slug: "taller-maestranza",
@@ -133,7 +137,7 @@ export const projects: Project[] = [
   {
     slug: "huambra",
     status: "terminado",
-    title: "Implementación",
+    title: "Implementación Huambra",
     type: "Acabados y remodelación",
     place: "Coronel Portillo, Pucallpa",
     img: "/proyectos/huambra/huambra-2.webp",
@@ -176,6 +180,7 @@ export const projects: Project[] = [
     place: "Coronel Portillo, Pucallpa",
     img: "/proyectos/alma/alma.webp",
     posMobile: "object-[50%_25%]",
+    ratio: "portrait",
   },
   {
     slug: "mejoramiento-comedor-unu",
@@ -185,6 +190,7 @@ export const projects: Project[] = [
     place: "Padre Abad, Pucallpa",
     img: "/proyectos/comedor-Unu/comedor-unu.webp",
     posMobile: "object-[25%_50%]",
+    ratio: "wide",
   },
 ];
 
@@ -241,8 +247,8 @@ export const content = {
   },
   projectsPage: {
     eyebrow: "Portafolio",
-    title: "Nuestros proyectos",
-    text: "Obras entregadas y proyectos en ejecución en la región.",
+    title: "Proyectos",
+    text: "Obras entregadas y proyectos en ejecución en la región, construidos con ingeniería precisa y compromiso con cada cliente.",
     all: "Todos",
     done: "Terminados",
     running: "En ejecución",
@@ -261,6 +267,9 @@ export const content = {
     delivered: "Obra entregada",
     progressFull: "Avance de obra al",
     home: "Ir al inicio",
+    countTotal: "Obras",
+    view: "Ver proyecto",
+    empty: "Pronto publicaremos nuevas obras en esta categoría.",
   },
   about: {
     eyebrow: "Nosotros",
