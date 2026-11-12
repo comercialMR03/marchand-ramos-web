@@ -101,7 +101,7 @@ export default function Navbar() {
 
         <a
           href={to("#contacto")}
-          className="hidden rounded-lg bg-brand px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-navy-700 md:inline-block"
+          className="btn-gradient hidden rounded-lg px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:brightness-125 md:inline-block"
         >
           {content.nav.cta}
         </a>
@@ -150,7 +150,7 @@ export default function Navbar() {
             <a
               href={to("#contacto")}
               onClick={() => setOpen(false)}
-              className="mt-2 block rounded-lg bg-brand px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-white"
+              className="btn-gradient mt-2 block rounded-lg px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-white"
             >
               {content.nav.cta}
             </a>

@@ -37,7 +37,7 @@ export const projects: Project[] = [
     place: "Yarinacocha, Pucallpa",
     img: "/proyectos/residencia_yarinacocha/casa-moderna-esquina.webp",
     ratio: "standard",
-    year: "2018",
+    year: "2021 - 2023",
   },
   {
     slug: "taller-maestranza",
@@ -46,6 +46,7 @@ export const projects: Project[] = [
     type: "Edificación comercial",
     place: "Callería, Pucallpa",
     img: "/proyectos/taller-maestranza/taller-maestranza.webp",
+    year: "2023 - 2024",
   },
   {
     slug: "mejoramiento-urbano",
@@ -54,6 +55,7 @@ export const projects: Project[] = [
     type: "Obra civil",
     place: "Maynas, Loreto",
     img: "/proyectos/mejoramiento-urbano/mejoramiento-urbano.webp",
+    year: "2024 - 2026",
   },
   {
     slug: "huambra",
@@ -62,6 +64,7 @@ export const projects: Project[] = [
     type: "Acabados y remodelación",
     place: "Coronel Portillo, Pucallpa",
     img: "/proyectos/huambra/huambra-2.webp",
+    year: "2018",
     client: "HUAMBRA SAC",
     workName:
       'Implementación del Local Comercial "Huambra" - Real Plaza - Pucallpa, Yarinacocha - Coronel Portillo.',
@@ -100,6 +103,7 @@ export const projects: Project[] = [
     type: "Hospedaje",
     place: "Coronel Portillo, Pucallpa",
     img: "/proyectos/alma/alma.webp",
+    year: "2024 - 2025",
     posMobile: "object-[50%_25%]",
     ratio: "portrait",
   },
@@ -110,6 +114,7 @@ export const projects: Project[] = [
     type: "Edificación comercial",
     place: "Padre Abad, Pucallpa",
     img: "/proyectos/comedor-Unu/comedor-unu.webp",
+    year: "2022 - 2023",
     posMobile: "object-[25%_50%]",
     ratio: "wide",
   },
