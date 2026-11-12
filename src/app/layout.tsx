@@ -20,6 +20,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: `${site.name} | ${site.tagline}`,
   description: site.description,
   keywords: [
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${montserrat.variable} ${cormorant.variable} antialiased`}
     >
       <body className="min-h-screen font-sans">{children}</body>
