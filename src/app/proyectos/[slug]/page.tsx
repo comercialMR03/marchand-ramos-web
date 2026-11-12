@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ProjectUpdates from "@/components/projects/ProjectUpdates";
-import Navbar from "@/components/layout/Navbar";
+import ProjectHero from "@/components/projects/ProjectHero";
 import Footer from "@/components/layout/Footer";
 import ProjectGallery from "@/components/projects/ProjectGallery";
-import { Eyebrow, Reveal } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 import { content, getProject, projects, site } from "@/lib/site";
 import { ROUTES } from "@/lib/routes";
 
@@ -46,17 +46,10 @@ export default async function ProyectoPage({
 
   return (
     <>
-      <Navbar />
       <main className="bg-white">
-        <section className="mx-auto max-w-310 px-6 pb-20 pt-32 sm:px-10 sm:pt-40 lg:px-16">
-          <Link
-            href={ROUTES.projects}
-            className="inline-flex items-center gap-2 text-sm text-steel transition hover:text-brand"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            {t.back}
-          </Link>
+        <ProjectHero p={p} />
 
+        <section className="mx-auto max-w-310 px-6 py-20 sm:px-10 lg:px-16">
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
             {/* Izquierda: carrusel */}
             <Reveal>
@@ -65,43 +58,8 @@ export default async function ProyectoPage({
 
             {/* Derecha: ficha */}
             <Reveal delay={0.1} className="flex flex-col">
-              <Eyebrow>{p.type}</Eyebrow>
-              <h1 className="font-display text-3xl font-bold text-navy-900 sm:text-4xl">
-                {p.title}
-              </h1>
-              <p className="mt-3 flex items-center gap-1.5 text-sm text-steel">
-                <MapPin className="h-4 w-4 text-accent-600" />
-                {p.place}
-              </p>
-
-              {p.status === "ejecucion" ? (
-                <div className="mt-6">
-                  <div className="flex items-end justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-600">
-                      {p.progressDate
-                        ? `${t.progressAt} ${p.progressDate}`
-                        : t.progress}
-                    </span>
-                    <span className="font-display text-2xl font-bold text-navy-900">
-                      {p.progress ?? 0}%
-                    </span>
-                  </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-navy-900/10">
-                    <div
-                      className="h-full rounded-full bg-accent"
-                      style={{ width: `${p.progress ?? 0}%` }}
-                    />
-                  </div>
-                </div>
-              ) : (
-                <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-navy-900 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white">
-                  <Check className="h-3.5 w-3.5 text-accent" />
-                  {t.delivered}
-                </span>
-              )}
-
               {rows.length > 0 && (
-                <dl className="mt-8 space-y-5 border-t border-navy-900/10 pt-8">
+                <dl className="space-y-5">
                   {rows.map(([label, value]) => (
                     <div key={label}>
                       <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-accent-600">

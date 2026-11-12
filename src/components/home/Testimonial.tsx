@@ -4,9 +4,9 @@ import { Reveal, SmartImage } from "@/components/ui";
 export default function Testimonial() {
   return (
     <section className="relative bg-white pb-24 pt-32 lg:pb-28 lg:pt-36">
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-16">
+      <div className="mx-auto max-w-310 px-6 sm:px-10 lg:px-16">
         <Reveal>
-          <div className="relative grid overflow-visible rounded-3xl bg-gradient-to-br from-brand via-navy-700 to-accent-600 lg:grid-cols-[1.4fr_1fr]">
+          <div className="relative grid overflow-visible rounded-3xl bg-linear-to-br from-brand via-navy-700 to-accent-600 lg:grid-cols-[1.4fr_1fr]">
             <div className="blueprint pointer-events-none absolute inset-0 rounded-3xl opacity-60" />
 
             <div className="relative p-8 sm:p-12 lg:p-14">
