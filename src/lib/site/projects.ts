@@ -1,0 +1,119 @@
+// Obras del portafolio. Para agregar una obra, añade un bloque a `projects`.
+
+export type ProjectUpdate = {
+  date: string; // "Agosto 2026" o "30/08/2026"
+  stage: string; // "Sótano 3", "Estructura", "Acabados"...
+  text: string; // descripción corta del trabajo
+  photos: string[]; // 1 (panorámica) o 2 fotos
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  type: string;
+  place: string;
+  img: string;
+  posMobile?: string;
+  ratio?: "standard" | "portrait" | "wide"; // forma de la foto; sin valor = panorámica 16:9
+  status: "terminado" | "ejecucion";
+  progress?: number; // 0-100, solo para "ejecucion"
+  client?: string;
+  workName?: string;
+  amount?: string;
+  contractDate?: string;
+  receptionDate?: string;
+  gallery?: string[];
+  year?: string; // año de la obra, ej. "2018"
+  progressDate?: string; // fecha del último avance, solo "ejecucion"
+  updates?: ProjectUpdate[]; // línea de tiempo de la obra
+};
+
+export const projects: Project[] = [
+  {
+    slug: "residencia-yarinacocha",
+    status: "terminado",
+    title: "Residencia Yarinacocha",
+    type: "Vivienda unifamiliar",
+    place: "Yarinacocha, Pucallpa",
+    img: "/proyectos/residencia_yarinacocha/casa-moderna-esquina.webp",
+    ratio: "standard",
+    year: "2018",
+  },
+  {
+    slug: "taller-maestranza",
+    status: "terminado",
+    title: "Taller de Maestranza",
+    type: "Edificación comercial",
+    place: "Callería, Pucallpa",
+    img: "/proyectos/taller-maestranza/taller-maestranza.webp",
+  },
+  {
+    slug: "mejoramiento-urbano",
+    status: "terminado",
+    title: "Mejoramiento Urbano",
+    type: "Obra civil",
+    place: "Maynas, Loreto",
+    img: "/proyectos/mejoramiento-urbano/mejoramiento-urbano.webp",
+  },
+  {
+    slug: "huambra",
+    status: "terminado",
+    title: "Implementación Huambra",
+    type: "Acabados y remodelación",
+    place: "Coronel Portillo, Pucallpa",
+    img: "/proyectos/huambra/huambra-2.webp",
+    client: "HUAMBRA SAC",
+    workName:
+      'Implementación del Local Comercial "Huambra" - Real Plaza - Pucallpa, Yarinacocha - Coronel Portillo.',
+    amount: "S/ 25,000.00",
+    contractDate: "17/07/2018",
+    receptionDate: "01/08/2018",
+    gallery: [
+      "/proyectos/huambra/huambra.webp",
+      "/proyectos/huambra/huambra-2.webp",
+      "/proyectos/huambra/huambra-3.webp",
+      "/proyectos/huambra/huambra-4.webp",
+      "/proyectos/huambra/huambra-5.webp",
+    ],
+    updates: [
+      {
+        date: "Julio 2018",
+        stage: "Instalaciones",
+        text: "Montaje de mobiliario y exhibidores",
+        photos: [
+          "/proyectos/huambra/huambra-3.webp",
+          "/proyectos/huambra/huambra-4.webp",
+        ],
+      },
+      {
+        date: "Agosto 2018",
+        stage: "Entrega",
+        text: "Vista general del local terminado",
+        photos: ["/proyectos/huambra/huambra.webp"],
+      },
+    ],
+  },
+  {
+    slug: "alma-host",
+    status: "terminado",
+    title: "Alma Host",
+    type: "Hospedaje",
+    place: "Coronel Portillo, Pucallpa",
+    img: "/proyectos/alma/alma.webp",
+    posMobile: "object-[50%_25%]",
+    ratio: "portrait",
+  },
+  {
+    slug: "mejoramiento-comedor-unu",
+    status: "terminado",
+    title: "Mejoramiento de Comedor",
+    type: "Edificación comercial",
+    place: "Padre Abad, Pucallpa",
+    img: "/proyectos/comedor-Unu/comedor-unu.webp",
+    posMobile: "object-[25%_50%]",
+    ratio: "wide",
+  },
+];
+
+export const getProject = (slug: string) =>
+  projects.find((p) => p.slug === slug);
