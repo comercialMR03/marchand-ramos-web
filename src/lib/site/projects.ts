@@ -26,11 +26,13 @@ export type Project = {
   year?: string; // año de la obra, ej. "2018"
   progressDate?: string; // fecha del último avance, solo "ejecucion"
   updates?: ProjectUpdate[]; // línea de tiempo de la obra
+  featured?: boolean; // true = aparece en la home (máx. 6)
 };
 
 export const projects: Project[] = [
   {
     slug: "residencia-yarinacocha",
+    featured: true,
     status: "terminado",
     title: "Residencia Yarinacocha",
     type: "Vivienda unifamiliar",
@@ -41,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     slug: "taller-maestranza",
+    featured: true,
     status: "terminado",
     title: "Taller de Maestranza",
     type: "Edificación comercial",
@@ -50,6 +53,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mejoramiento-urbano",
+    featured: true,
     status: "terminado",
     title: "Mejoramiento Urbano",
     type: "Obra civil",
@@ -59,6 +63,7 @@ export const projects: Project[] = [
   },
   {
     slug: "huambra",
+    featured: true,
     status: "terminado",
     title: "Implementación Huambra",
     type: "Acabados y remodelación",
@@ -98,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alma-host",
+    featured: true,
     status: "terminado",
     title: "Alma Host",
     type: "Hospedaje",
@@ -109,6 +115,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mejoramiento-comedor-unu",
+    featured: true,
     status: "terminado",
     title: "Mejoramiento de Comedor",
     type: "Edificación comercial",
@@ -122,3 +129,5 @@ export const projects: Project[] = [
 
 export const getProject = (slug: string) =>
   projects.find((p) => p.slug === slug);
+
+export const featuredProjects = projects.filter((p) => p.featured).slice(0, 6);

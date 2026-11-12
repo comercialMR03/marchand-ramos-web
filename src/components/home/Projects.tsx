@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { content, projects } from "@/lib/site";
+import { content, featuredProjects } from "@/lib/site";
 import { Reveal, SmartImage } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
 
@@ -29,7 +29,7 @@ export default function Projects() {
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12">
-          {projects.map((p, i) => (
+          {featuredProjects.map((p, i) => (
             <Reveal
               key={p.slug}
               delay={(i % 3) * 0.1}
