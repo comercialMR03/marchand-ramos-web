@@ -70,7 +70,7 @@ export default function Projects() {
         <Reveal className="mt-14 text-center">
           <Link
             href={ROUTES.projects}
-            className="group inline-flex items-center gap-3 rounded-lg bg-navy-900 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand"
+            className="group inline-flex items-center gap-3 rounded-lg border border-navy-900 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-navy-900 transition hover:bg-navy-900 hover:text-white"
           >
             {content.projects.cta}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

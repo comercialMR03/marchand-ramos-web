@@ -172,7 +172,7 @@ export default function ProjectsGrid() {
             </p>
             <button
               onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              className="btn-gradient rounded-lg px-8 py-4 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:brightness-125"
+              className="rounded-lg border border-navy-900 px-8 py-4 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-navy-900 transition hover:bg-navy-900 hover:text-white"
             >
               {t.more}
             </button>

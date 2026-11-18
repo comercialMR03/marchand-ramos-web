@@ -148,7 +148,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-navy-700 sm:w-auto sm:min-w-56"
+              className="btn-gradient mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:brightness-125 sm:w-auto sm:min-w-56"
             >
               {content.contact.form.button}
               <Send className="h-4 w-4" />
