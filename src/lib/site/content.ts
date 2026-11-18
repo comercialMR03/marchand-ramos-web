@@ -51,6 +51,9 @@ export const content = {
     countTotal: "Obras",
     view: "Ver proyecto",
     empty: "Pronto publicaremos nuevas obras en esta categoría.",
+    more: "Ver más proyectos",
+    showing: "Mostrando",
+    of: "de",
   },
   about: {
     eyebrow: "Nosotros",

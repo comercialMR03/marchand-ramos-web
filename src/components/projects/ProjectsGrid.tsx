@@ -9,6 +9,7 @@ import { ROUTES } from "@/lib/routes";
 
 type Filter = "all" | Project["status"];
 const pad = (n: number) => String(n).padStart(2, "0");
+const PAGE_SIZE = 6; // obras por tanda
 
 // Marco según la forma de la foto, para no recortarla
 const RATIO = {
@@ -20,6 +21,7 @@ const RATIO = {
 
 export default function ProjectsGrid() {
   const [filter, setFilter] = useState<Filter>("all");
+  const [visible, setVisible] = useState(PAGE_SIZE);
   const t = content.projectsPage;
 
   const tabs: { id: Filter; label: string }[] = [
@@ -39,7 +41,10 @@ export default function ProjectsGrid() {
           {tabs.map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setFilter(tab.id)}
+              onClick={() => {
+                setFilter(tab.id);
+                setVisible(PAGE_SIZE);
+              }}
               aria-pressed={filter === tab.id}
               className={`relative shrink-0 whitespace-nowrap pb-5 pt-7 text-[11px] font-semibold uppercase tracking-[0.22em] transition ${
                 filter === tab.id
@@ -68,7 +73,7 @@ export default function ProjectsGrid() {
         )}
 
         <div className="space-y-20 lg:space-y-32">
-          {list.map((p, i) => {
+          {list.slice(0, visible).map((p, i) => {
             const rev = i % 2 === 1; // filas impares: foto a la derecha
             return (
               <article
@@ -159,6 +164,20 @@ export default function ProjectsGrid() {
             );
           })}
         </div>
+
+        {visible < list.length && (
+          <div className="mt-20 flex flex-col items-center gap-5 lg:mt-28">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-steel">
+              {t.showing} {pad(visible)} {t.of} {pad(list.length)}
+            </p>
+            <button
+              onClick={() => setVisible((v) => v + PAGE_SIZE)}
+              className="btn-gradient rounded-lg px-8 py-4 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:brightness-125"
+            >
+              {t.more}
+            </button>
+          </div>
+        )}
       </section>
     </>
   );
