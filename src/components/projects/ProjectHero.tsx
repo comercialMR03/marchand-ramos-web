@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { content, getStatusLabel, site, type Project } from "@/lib/site";
+import { content, getProjectPhotos, getStatusLabel, site, type Project } from "@/lib/site";
 import { ROUTES } from "@/lib/routes";
-import { SmartImage } from "@/components/ui";
+import ProjectCover from "./ProjectCover";
 
 export default function ProjectHero({ p }: { p: Project }) {
   const t = content.projectsPage;
@@ -58,17 +58,8 @@ export default function ProjectHero({ p }: { p: Project }) {
           )}
         </div>
 
-        {/* Foto principal */}
-        <div className="relative aspect-square overflow-hidden bg-navy-900">
-          <SmartImage
-            src={p.img}
-            alt={p.title}
-            fill
-            preload
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+        {/* Foto principal (clickeable: abre el visor) */}
+        <ProjectCover photos={getProjectPhotos(p)} alt={p.title} />
       </div>
     </section>
   );

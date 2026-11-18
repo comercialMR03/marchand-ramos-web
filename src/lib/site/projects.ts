@@ -227,3 +227,7 @@ export const getStatusLabel = (p: Project) => {
   }
   return t.delivered;
 };
+
+// Todas las fotos de una obra para el visor: portada primero, luego la galería (sin repetidas)
+export const getProjectPhotos = (p: Project) =>
+  Array.from(new Set([p.img, ...(p.gallery ?? [])]));

@@ -6,7 +6,7 @@ import ProjectFacts from "@/components/projects/ProjectFacts";
 import ProjectMosaic from "@/components/projects/ProjectMosaic";
 import ProjectClosing from "@/components/projects/ProjectClosing";
 import { Reveal } from "@/components/ui";
-import { content, getProject, projects, site } from "@/lib/site";
+import { content, getProject, getProjectPhotos, projects, site } from "@/lib/site";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -33,8 +33,8 @@ export default async function ProyectoPage({
 
   const t = content.projectsPage;
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
-  // Galería sin la foto de portada (ya se ve arriba) y sin repetidas
-  const photos = Array.from(new Set(p.gallery ?? [])).filter((src) => src !== p.img);
+  // Todas las fotos (portada primero); el mosaico no repite la portada
+  const photos = getProjectPhotos(p);
   const about = p.description ?? p.workName;
 
   return (
@@ -57,8 +57,8 @@ export default async function ProyectoPage({
           </section>
         )}
 
-        {/* Galería (la foto de portada no se repite) */}
-        {photos.length > 0 ? (
+        {/* Galería: solo si hay fotos además de la portada */}
+        {photos.length > 1 ? (
           <ProjectMosaic photos={photos} alt={p.title} />
         ) : (
           <div className="pb-20 lg:pb-28" />

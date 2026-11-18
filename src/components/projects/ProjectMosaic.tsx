@@ -29,10 +29,15 @@ const tileClass = (i: number, total: number) => {
   return rest && i >= tailStart ? TAIL[rest][i - tailStart] : BLOCK[i % BLOCK.length];
 };
 
-/** Galería tipo mosaico; al hacer click abre el visor a pantalla completa. */
+/**
+ * Galería tipo mosaico. Recibe todas las fotos (portada primero):
+ * el mosaico muestra desde la segunda (la portada ya se ve arriba),
+ * pero el visor recorre todas.
+ */
 export default function ProjectMosaic({ photos, alt }: { photos: string[]; alt: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const t = content.projectsPage;
+  const tiles = photos.slice(1);
 
   return (
     <section className="mx-auto max-w-310 px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
@@ -46,21 +51,21 @@ export default function ProjectMosaic({ photos, alt }: { photos: string[]; alt: 
           </h2>
         </div>
         <p className="shrink-0 text-[11px] uppercase tracking-[0.2em] text-steel lining-nums">
-          {pad(photos.length)} {t.photos}
+          {pad(tiles.length)} {t.photos}
         </p>
       </div>
 
       <div className="grid auto-rows-[160px] grid-cols-2 gap-3 md:auto-rows-[190px] md:grid-cols-4">
-        {photos.map((src, i) => (
+        {tiles.map((src, i) => (
           <button
             key={src}
-            onClick={() => setOpen(i)}
-            aria-label={`${t.viewPhoto} ${i + 1}`}
-            className={`group relative overflow-hidden bg-navy-900 ${tileClass(i, photos.length)}`}
+            onClick={() => setOpen(i + 1)}
+            aria-label={`${t.viewPhoto} ${i + 2}`}
+            className={`group relative overflow-hidden bg-navy-900 ${tileClass(i, tiles.length)}`}
           >
             <SmartImage
               src={src}
-              alt={`${alt} ${i + 1}`}
+              alt={`${alt} ${i + 2}`}
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover transition duration-700 group-hover:scale-105"
