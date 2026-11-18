@@ -54,7 +54,7 @@ export default function ProjectsGrid() {
               }`}
             >
               {tab.label}
-              <sup className="ml-1.5 font-serif text-sm tracking-normal text-accent-600">
+              <sup className="ml-1.5 font-serif text-sm tracking-normal text-accent-600 lining-nums">
                 {pad(byFilter(tab.id).length)}
               </sup>
               {filter === tab.id && (

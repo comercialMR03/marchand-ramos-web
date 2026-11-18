@@ -21,8 +21,15 @@ export default function ProyectosPage() {
       <Navbar />
       <main>
         {/* Encabezado editorial */}
-        <section className="bg-navy-950 pb-20 pt-40 text-white sm:pb-28 sm:pt-52">
-          <div className="mx-auto flex max-w-310 flex-col gap-12 px-6 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:px-16">
+        <section className="relative overflow-hidden bg-navy-950 pb-20 pt-40 text-white sm:pb-28 sm:pt-52">
+          {/* Brillo celeste sutil (igual que el hero de la home) */}
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_0%_100%,rgb(41_171_226/0.28),transparent_70%),radial-gradient(ellipse_50%_70%_at_100%_0%,rgb(41_171_226/0.14),transparent_70%)]" />
+          {/* Cuadrícula de plano, se desvanece hacia la izquierda */}
+          <div className="blueprint pointer-events-none absolute inset-0 [mask-image:linear-gradient(90deg,transparent_10%,#000_70%)]" />
+          {/* Línea celeste inferior */}
+          <div className="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-linear-to-r from-accent to-transparent sm:inset-x-10 lg:inset-x-16" />
+
+          <div className="relative mx-auto flex max-w-310 flex-col gap-12 px-6 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:px-16">
             <div>
               <p className="font-serif text-base uppercase tracking-[0.45em] text-white/90 sm:text-xl">
                 {t.eyebrow}
@@ -38,7 +45,7 @@ export default function ProyectosPage() {
             <div className="flex gap-12 sm:gap-14">
               {counts.map(({ n, label }) => (
                 <div key={label}>
-                  <p className="font-serif text-5xl font-light leading-none">
+                  <p className="font-serif text-5xl font-light leading-none lining-nums">
                     {pad(n)}
                   </p>
                   <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.25em] text-accent">
