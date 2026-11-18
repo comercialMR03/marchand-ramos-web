@@ -163,6 +163,36 @@ export const projects: Project[] = [
     ratio: "portrait",
     year: "2021",
   },
+  {
+    slug: "ejecucion-capex",
+    status: "terminado",
+    title: "Ejecución Capex",
+    type: "Instalación",
+    place: "Coronel Portillo - Ucayali",
+    img: "/proyectos/capex/capex.webp",
+    ratio: "standard",
+    year: "2022",
+  },
+  {
+    slug: "mejoramiento-sala-multiusos",
+    status: "terminado",
+    title: "Mejoramiento de Sala Multiusos",
+    type: "Mantenimiento",
+    place: "Coronel Portillo - Ucayali",
+    img: "/proyectos/amazonia-hotel/amazonia-hotel.webp",
+    ratio: "standard",
+    year: "2021",
+  },
+  {
+    slug: "instalacion-barandas-ductos",
+    status: "terminado",
+    title: "Instalación de Barandas y ductos",
+    type: "Implementación",
+    place: "Coronel Portillo - Ucayali",
+    img: "/proyectos/oro-verde/oro-verde.webp",
+    ratio: "portrait",
+    year: "2021",
+  },
 ];
 
 export const getProject = (slug: string) =>
