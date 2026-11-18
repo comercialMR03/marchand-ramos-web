@@ -29,6 +29,7 @@ export type Project = {
   progressDate?: string; // fecha del último avance, solo "ejecucion"
   updates?: ProjectUpdate[]; // línea de tiempo de la obra
   featured?: boolean; // true = aparece en la home (máx. 6)
+  description?: string; // texto de "La obra" en el detalle (si falta, se usa workName)
 };
 
 export const projects: Project[] = [
@@ -39,9 +40,25 @@ export const projects: Project[] = [
     title: "Residencia Yarinacocha",
     type: "Vivienda unifamiliar",
     place: "Yarinacocha, Pucallpa",
+    client: "Particular",
+    amount: "S/ 978,536.64",
+    workName:
+      "Residencia unifamiliar de dos niveles, con acabados de lujo y diseño moderno, ubicada en la zona residencial de Yarinacocha.",
+    contractDate: "27/10/2021",
+    receptionDate: "25/07/2023",
+    description:
+      "Residencia unifamiliar de dos niveles, con acabados de lujo y diseño moderno, ubicada en la zona residencial de Yarinacocha.",
     img: "/proyectos/residencia_yarinacocha/casa-moderna-esquina.webp",
     ratio: "standard",
     year: "2021 - 2023",
+    // Orden pensado para el mosaico: anchas en espacios anchos, verticales en los chicos
+    gallery: [
+      "/proyectos/residencia_yarinacocha/residencia-yarinacocha-2.webp",
+      "/proyectos/residencia_yarinacocha/residencia-yarinacocha-1.webp",
+      "/proyectos/residencia_yarinacocha/residencia-yarinacocha-4.webp",
+      "/proyectos/residencia_yarinacocha/residencia-yarinacocha-3.webp",
+      "/proyectos/residencia_yarinacocha/villa-piscina.webp",
+    ],
   },
   {
     slug: "taller-maestranza",
