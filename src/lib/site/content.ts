@@ -59,6 +59,7 @@ export const content = {
     months: "meses",
     close: "Cerrar",
     ctaTitle: "¿Tienes un proyecto similar?",
+    ctaText: "Conversemos sobre tu obra. Te brindamos una evaluación técnica y una cotización sin compromiso.",
     fields: {
       client: "Cliente",
       workName: "Obra",
@@ -106,7 +107,7 @@ export const content = {
   },
   footer: {
     description:
-      "Implementando soluciones constructivas innovadoras para los desafios mas complejos del mundo.",
+      "Implementando soluciones constructivas innovadoras para los desafíos más complejos del mundo.",
     servicesTitle: "Servicios",
     companyTitle: "Empresa",
     contactTitle: "Contacto",
