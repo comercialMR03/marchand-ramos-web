@@ -13,12 +13,8 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <div className="mx-auto max-w-350  sm:px-5 sm:pt-5">
-          <div className="overflow-hidden  sm:rounded-[36px]">
-            <Hero />
-            <Services />
-          </div>
-        </div>
+        <Hero />
+        <Services />
         <Stats />
         <Projects />
         <About />

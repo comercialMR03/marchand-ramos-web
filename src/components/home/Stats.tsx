@@ -26,7 +26,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export default function Stats() {
   return (
-    <section className="blueprint relative bg-navy-900 sm:mt-5">
+    <section className="blueprint relative bg-navy-900">
       <div className="mx-auto grid max-w-310 grid-cols-2 gap-y-10 px-6 py-14 sm:px-10 md:grid-cols-4 lg:px-16">
         {stats.map((s, i) => (
           <div
