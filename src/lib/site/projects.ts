@@ -1,5 +1,7 @@
 // Obras del portafolio. Para agregar una obra, añade un bloque a `projects`.
 
+import { content } from "./content";
+
 export type ProjectUpdate = {
   date: string; // "Agosto 2026" o "30/08/2026"
   stage: string; // "Sótano 3", "Estructura", "Acabados"...
@@ -199,3 +201,12 @@ export const getProject = (slug: string) =>
   projects.find((p) => p.slug === slug);
 
 export const featuredProjects = projects.filter((p) => p.featured).slice(0, 6);
+
+// Texto de estado de una obra: "Obra entregada" o "Avance de obra al …"
+export const getStatusLabel = (p: Project) => {
+  const t = content.projectsPage;
+  if (p.status === "ejecucion") {
+    return p.progressDate ? `${t.progressFull} ${p.progressDate}` : t.running;
+  }
+  return t.delivered;
+};

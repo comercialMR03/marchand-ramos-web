@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
-import { content, projects, type Project } from "@/lib/site";
+import { content, getStatusLabel, projects, type Project } from "@/lib/site";
+import { pad } from "@/lib/utils";
+import { buttonStyles } from "@/components/ui/button-styles";
 import { Reveal, SmartImage } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
 
 type Filter = "all" | Project["status"];
-const pad = (n: number) => String(n).padStart(2, "0");
 const PAGE_SIZE = 6; // obras por tanda
 
 // Marco según la forma de la foto, para no recortarla
@@ -129,9 +130,7 @@ export default function ProjectsGrid() {
                         <div className="flex items-end justify-between">
                           <span className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-navy-900">
                             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                            {p.progressDate
-                              ? `${t.progressFull} ${p.progressDate}`
-                              : t.running}
+                            {getStatusLabel(p)}
                           </span>
                           <span className="font-serif text-2xl text-navy-900">
                             {p.progress ?? 0}%
@@ -147,7 +146,7 @@ export default function ProjectsGrid() {
                     ) : (
                       <span className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-navy-900">
                         <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                        {t.delivered}
+                        {getStatusLabel(p)}
                       </span>
                     )}
                   </div>
@@ -172,7 +171,7 @@ export default function ProjectsGrid() {
             </p>
             <button
               onClick={() => setVisible((v) => v + PAGE_SIZE)}
-              className="rounded-lg border border-navy-900 px-8 py-4 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-navy-900 transition hover:bg-navy-900 hover:text-white"
+              className={`${buttonStyles.secondary} inline-flex px-8 py-4 font-display text-[11px] tracking-[0.2em]`}
             >
               {t.more}
             </button>

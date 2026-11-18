@@ -1,18 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { content, type Project } from "@/lib/site";
+import { content, getStatusLabel, site, type Project } from "@/lib/site";
 import { ROUTES } from "@/lib/routes";
 import { SmartImage } from "@/components/ui";
 
 export default function ProjectHero({ p }: { p: Project }) {
   const t = content.projectsPage;
+  // En obras entregadas se agrega la fecha de recepción
   const status =
-    p.status === "ejecucion"
-      ? p.progressDate && `${t.progressFull} ${p.progressDate}`
-      : p.receptionDate
-        ? `${t.delivered} · ${p.receptionDate}`
-        : t.delivered;
+    p.status === "terminado" && p.receptionDate
+      ? `${getStatusLabel(p)} · ${p.receptionDate}`
+      : getStatusLabel(p);
 
   return (
     <section className="relative bg-navy-950 text-white">
@@ -22,7 +21,7 @@ export default function ProjectHero({ p }: { p: Project }) {
           <Link href={ROUTES.home} aria-label={t.home}>
             <Image
               src="/logo-horizontal-white.png"
-              alt="Marchand Ramos Contratistas Generales"
+              alt={site.legalName}
               width={1480}
               height={644}
               preload

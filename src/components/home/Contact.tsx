@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { ChevronDown, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { content, projectTypes, site } from "@/lib/site";
 import { Reveal } from "@/components/ui";
+import { buttonStyles } from "@/components/ui/button-styles";
 
 const inputCls =
   "w-full rounded-lg border border-transparent bg-[#f1f3f6] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-steel/70 focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15";
@@ -148,7 +149,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="btn-gradient mt-7 inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition hover:brightness-125 sm:w-auto sm:min-w-56"
+              className={`${buttonStyles.primary} mt-7 inline-flex w-full gap-2 px-6 py-3.5 text-xs tracking-wider sm:w-auto sm:min-w-56`}
             >
               {content.contact.form.button}
               <Send className="h-4 w-4" />

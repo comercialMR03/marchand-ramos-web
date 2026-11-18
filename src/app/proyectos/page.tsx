@@ -2,11 +2,9 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ProjectsGrid from "@/components/projects/ProjectsGrid";
 import { content, projects, site } from "@/lib/site";
+import { pad } from "@/lib/utils";
 
 export const metadata = { title: `Proyectos | ${site.name}` };
-
-// 6 → "06"
-const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function ProyectosPage() {
   const t = content.projectsPage;

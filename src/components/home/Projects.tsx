@@ -3,6 +3,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { content, featuredProjects } from "@/lib/site";
 import { Reveal, SmartImage } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
+import { buttonStyles } from "@/components/ui/button-styles";
 
 // Distribución tipo mosaico (igual que el modelo)
 const layout = [
@@ -70,7 +71,7 @@ export default function Projects() {
         <Reveal className="mt-14 text-center">
           <Link
             href={ROUTES.projects}
-            className="group inline-flex items-center gap-3 rounded-lg border border-navy-900 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-navy-900 transition hover:bg-navy-900 hover:text-white"
+            className={`group ${buttonStyles.secondary} inline-flex gap-3 px-7 py-3.5 text-xs tracking-wider`}
           >
             {content.projects.cta}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

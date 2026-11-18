@@ -8,6 +8,7 @@ import ProjectGallery from "@/components/projects/ProjectGallery";
 import { Reveal } from "@/components/ui";
 import { content, getProject, projects, site } from "@/lib/site";
 import { ROUTES } from "@/lib/routes";
+import { buttonStyles } from "@/components/ui/button-styles";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -35,11 +36,11 @@ export default async function ProyectoPage({
   const t = content.projectsPage;
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   const rows = [
-    ["Cliente", p.client],
-    ["Obra", p.workName],
-    ["Monto", p.amount],
-    ["Fecha de contrato", p.contractDate],
-    ["Fecha de recepción", p.receptionDate],
+    [t.fields.client, p.client],
+    [t.fields.workName, p.workName],
+    [t.fields.amount, p.amount],
+    [t.fields.contractDate, p.contractDate],
+    [t.fields.receptionDate, p.receptionDate],
   ].filter(([, v]) => v);
   // Foto principal primero + galería, sin repetidas
   const photos = Array.from(new Set([p.img, ...(p.gallery ?? [])]));
@@ -76,7 +77,7 @@ export default async function ProyectoPage({
               <div className="mt-auto pt-10">
                 <Link
                   href={ROUTES.contact}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-navy-900 px-7 py-4 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-brand"
+                  className={`${buttonStyles.primary} flex w-full gap-2 px-7 py-4 text-xs tracking-wider`}
                 >
                   {t.cta}
                   <ArrowRight className="h-4 w-4" />

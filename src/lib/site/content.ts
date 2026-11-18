@@ -3,6 +3,7 @@
 export const content = {
   nav: {
     cta: "Cotizar proyecto",
+    home: "Ir al inicio",
   },
   hero: {
     eyebrow: "Contratistas generales",
@@ -34,8 +35,6 @@ export const content = {
     done: "Terminados",
     running: "En ejecución",
     back: "Todos los proyectos",
-    sheet: "Ficha técnica",
-    gallery: "Galería",
     next: "Siguiente proyecto",
     cta: "Cotiza tu proyecto",
     prevPhoto: "Foto anterior",
@@ -43,8 +42,6 @@ export const content = {
     viewPhoto: "Ver foto",
     updatesRunning: "Avance de obra",
     updatesDone: "Proceso constructivo",
-    progress: "Avance",
-    progressAt: "Avance al",
     delivered: "Obra entregada",
     progressFull: "Avance de obra al",
     home: "Ir al inicio",
@@ -54,6 +51,13 @@ export const content = {
     more: "Ver más proyectos",
     showing: "Mostrando",
     of: "de",
+    fields: {
+      client: "Cliente",
+      workName: "Obra",
+      amount: "Monto",
+      contractDate: "Fecha de contrato",
+      receptionDate: "Fecha de recepción",
+    },
   },
   about: {
     eyebrow: "Nosotros",

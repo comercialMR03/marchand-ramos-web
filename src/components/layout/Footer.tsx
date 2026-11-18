@@ -20,7 +20,7 @@ export default function Footer() {
         <div>
           <Image
             src="/logo-horizontal-white.png"
-            alt="Marchand Ramos Contratistas Generales"
+            alt={site.legalName}
             width={1480}
             height={644}
             className="h-14 w-auto"

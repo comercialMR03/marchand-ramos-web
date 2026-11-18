@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { content, navLinks } from "@/lib/site";
+import { content, navLinks, site } from "@/lib/site";
+import { buttonStyles } from "@/components/ui/button-styles";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -64,11 +65,11 @@ export default function Navbar() {
         <a
           href={to("#inicio")}
           className="shrink-0"
-          aria-label="Marchand Ramos - Inicio"
+          aria-label={content.nav.home}
         >
           <Image
             src="/logo-horizontal.png"
-            alt="Marchand Ramos Contratistas Generales"
+            alt={site.legalName}
             width={1480}
             height={644}
             preload
@@ -101,7 +102,7 @@ export default function Navbar() {
 
         <a
           href={to("#contacto")}
-          className="btn-gradient hidden rounded-lg px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:brightness-125 md:inline-block"
+          className={`${buttonStyles.primary} hidden px-5 py-2.5 text-xs tracking-wider md:inline-flex`}
         >
           {content.nav.cta}
         </a>
@@ -150,7 +151,7 @@ export default function Navbar() {
             <a
               href={to("#contacto")}
               onClick={() => setOpen(false)}
-              className="btn-gradient mt-2 block rounded-lg px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-white"
+              className={`${buttonStyles.primary} mt-2 flex w-full px-4 py-3 text-xs tracking-wider`}
             >
               {content.nav.cta}
             </a>
