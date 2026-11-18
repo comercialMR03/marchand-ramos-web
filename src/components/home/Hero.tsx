@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate overflow-hidden bg-navy-900"
+      className="relative isolate overflow-hidden bg-navy-950"
     >
       {/* Imagen del edificio */}
       <motion.div
@@ -28,12 +28,12 @@ export default function Hero() {
           sizes="(min-width: 1024px) 64vw, 100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-navy-900 via-navy-900/70 to-navy-900/10 lg:via-navy-900/30" />
-        <div className="absolute inset-0 bg-linear-to-t from-navy-900/80 via-transparent to-navy-900/40" />
+        <div className="absolute inset-0 bg-linear-to-r from-navy-950 via-navy-950/75 to-navy-950/20 lg:via-navy-950/55" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy-950/90 via-transparent to-navy-950/50" />
       </motion.div>
 
       {/* Brillo celeste */}
-      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-105 w-105 hidden rounded-full bg-accent/20 blur-[120px] md:block" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_0%_100%,rgb(41_171_226/0.28),transparent_70%),radial-gradient(ellipse_50%_60%_at_100%_0%,rgb(41_171_226/0.14),transparent_70%)]" />
 
       <div className="mx-auto flex min-h-160 max-w-310 flex-col justify-center px-6 pb-32 pt-36 sm:min-h-180 sm:px-10 lg:min-h-195 lg:px-16">
         <motion.p
