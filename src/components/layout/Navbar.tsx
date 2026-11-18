@@ -54,12 +54,17 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-5 sm:px-8 sm:pt-8">
+    // Arriba: transparente sobre el hero. Al bajar (o con el menú abierto): navy translúcido.
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled || open
+          ? "border-white/5 bg-navy-950/95 shadow-lg shadow-navy-950/20 md:bg-navy-950/85 md:backdrop-blur-xl"
+          : "border-white/10 bg-transparent"
+      }`}
+    >
       <nav
-        className={`mx-auto flex max-w-310 items-center justify-between rounded-2xl border px-4 py-2 transition-[background-color,box-shadow,border-color] duration-300 sm:px-6 md:backdrop-blur-xl ${
-          scrolled
-            ? "border-white/70 bg-white shadow-lg shadow-navy-900/10 md:bg-white/95"
-            : "border-white/60 bg-white shadow-xl shadow-navy-950/20 md:bg-white/90"
+        className={`mx-auto flex max-w-310 items-center justify-between px-6 transition-[padding] duration-300 sm:px-10 lg:px-16 ${
+          scrolled ? "py-3" : "py-5 sm:py-6"
         }`}
       >
         <a
@@ -68,12 +73,12 @@ export default function Navbar() {
           aria-label={content.nav.home}
         >
           <Image
-            src="/logo-horizontal.png"
+            src="/logo-horizontal-white.png"
             alt={site.legalName}
             width={1480}
             height={644}
             preload
-            className="h-12 w-auto sm:h-14"
+            className="h-11 w-auto sm:h-12"
           />
         </a>
 
@@ -84,8 +89,8 @@ export default function Navbar() {
                 href={to(l.href)}
                 className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                   active === l.href
-                    ? "text-brand"
-                    : "text-steel hover:text-brand"
+                    ? "text-white"
+                    : "text-white/70 hover:text-white"
                 }`}
               >
                 {l.label}
@@ -102,14 +107,14 @@ export default function Navbar() {
 
         <a
           href={to("#contacto")}
-          className={`${buttonStyles.primary} hidden px-5 py-2.5 text-xs tracking-wider md:inline-flex`}
+          className={`${buttonStyles.primaryOnDark} hidden px-5 py-2.5 text-xs tracking-wider md:inline-flex`}
         >
           {content.nav.cta}
         </a>
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-brand md:hidden"
+          className="rounded-lg p-2 text-white md:hidden"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
         >
@@ -134,7 +139,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="mx-auto mt-2 max-w-310 rounded-2xl border border-white/60 bg-white p-3 shadow-xl md:hidden"
+            className="mx-3 mb-3 rounded-2xl border border-white/10 bg-navy-900 p-3 shadow-xl sm:mx-8 md:hidden"
           >
             {navLinks.map((l) => (
               <a
@@ -142,7 +147,7 @@ export default function Navbar() {
                 href={to(l.href)}
                 onClick={() => setOpen(false)}
                 className={`block rounded-lg px-4 py-3 text-sm font-medium ${
-                  active === l.href ? "bg-mist text-brand" : "text-steel"
+                  active === l.href ? "bg-white/10 text-white" : "text-white/70"
                 }`}
               >
                 {l.label}
@@ -151,7 +156,7 @@ export default function Navbar() {
             <a
               href={to("#contacto")}
               onClick={() => setOpen(false)}
-              className={`${buttonStyles.primary} mt-2 flex w-full px-4 py-3 text-xs tracking-wider`}
+              className={`${buttonStyles.primaryOnDark} mt-2 flex w-full px-4 py-3 text-xs tracking-wider`}
             >
               {content.nav.cta}
             </a>

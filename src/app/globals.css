@@ -84,3 +84,13 @@ body {
     var(--color-accent-600) 130%
   );
 }
+
+/* Botón principal sobre fondos oscuros: celeste con brillo claro */
+@utility btn-gradient-light {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-accent-600) 0%,
+    var(--color-accent) 60%,
+    var(--color-accent-soft) 130%
+  );
+}
