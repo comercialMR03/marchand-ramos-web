@@ -1,5 +1,6 @@
 import { content, type ProjectUpdate } from "@/lib/site";
-import { Reveal, SmartImage } from "@/components/ui";
+import { Reveal } from "@/components/ui";
+import UpdatePhotos from "./UpdatePhotos";
 
 export default function ProjectUpdates({
   updates,
@@ -13,7 +14,7 @@ export default function ProjectUpdates({
   const t = content.projectsPage;
 
   return (
-    <section className="mt-24">
+    <section>
       <Reveal className="text-center">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">
           {title}
@@ -39,30 +40,7 @@ export default function ProjectUpdates({
                 {u.stage}
               </h3>
 
-              <div
-                className={`mt-6 grid gap-4 ${u.photos.length > 1 ? "sm:grid-cols-2" : ""}`}
-              >
-                {u.photos.map((src) => (
-                  <div
-                    key={src}
-                    className={`relative overflow-hidden rounded-2xl bg-navy-800 ${
-                      u.photos.length > 1 ? "aspect-4/3" : "aspect-21/9"
-                    }`}
-                  >
-                    <SmartImage
-                      src={src}
-                      alt={`${u.stage}: ${u.text}`}
-                      fill
-                      sizes={
-                        u.photos.length > 1
-                          ? "(min-width: 640px) 50vw, 100vw"
-                          : "100vw"
-                      }
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
+              <UpdatePhotos photos={u.photos} alt={`${u.stage}: ${u.text}`} />
 
               <p className="mt-5 text-xs uppercase leading-relaxed tracking-[0.18em] text-steel">
                 {u.text}

@@ -75,10 +75,16 @@ export const projects: Project[] = [
     client: "Gobierno Regional de Ucayali",
     workName:
       "Mejoramiento e implementación de los Servicios del Taller de Maestranza de la Universidad Nacional de Ucayali, Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
-    // Fotos reales del proceso: la panorámica y la normal, cada una en un espacio grande
-    gallery: [
-      "/proyectos/taller-maestranza/taller-maestranza-3.webp",
-      "/proyectos/taller-maestranza/taller-maestranza-2.webp",
+    updates: [
+      {
+        date: "Dieciembre 2023",
+        stage: "Instalaciones",
+        text: "Trabajos de instalación de sistemas eléctricos y de plomería en curso.",
+        photos: [
+          "/proyectos/taller-maestranza/taller-maestranza-3.webp",
+          "/proyectos/taller-maestranza/taller-maestranza-2.webp",
+        ],
+      },
     ],
   },
 
@@ -96,7 +102,7 @@ export const projects: Project[] = [
     receptionDate: "29/05/2026",
     client: "Gobierno Regional de Loreto",
     workName:
-      "Mejoramiento Urbano en el Ámbito de los AA.HH. San Antonio Terminal, Santa Rita de Cascia, Magdalena del Mar, Villa Esperanza y Urbanización Popular de la Amistad, Distrito de San Juan Bautista-Maynas-Loreto",
+      "Mejoramiento Urbano en el Ámbito de los AA.HH. San Antonio Terminal, Santa Rita de Cascia, Magdalena del Mar, Villa Esperanza y Urbanización Popular de la Amistad, Distrito de San Juan Bautista-Maynas-Loreto.",
   },
   {
     slug: "huambra",
@@ -119,23 +125,6 @@ export const projects: Project[] = [
       "/proyectos/huambra/huambra-3.webp",
       "/proyectos/huambra/huambra-4.webp",
       "/proyectos/huambra/huambra-5.webp",
-    ],
-    updates: [
-      {
-        date: "Julio 2018",
-        stage: "Instalaciones",
-        text: "Montaje de mobiliario y exhibidores",
-        photos: [
-          "/proyectos/huambra/huambra-3.webp",
-          "/proyectos/huambra/huambra-4.webp",
-        ],
-      },
-      {
-        date: "Agosto 2018",
-        stage: "Entrega",
-        text: "Vista general del local terminado",
-        photos: ["/proyectos/huambra/huambra.webp"],
-      },
     ],
   },
   {
