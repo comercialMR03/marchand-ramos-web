@@ -16,7 +16,9 @@ export default function ProjectFacts({ p }: { p: Project }) {
       { label: t.fields.receptionDate, value: p.receptionDate },
       {
         label: t.fields.duration,
-        value: months ? `${months} ${months === 1 ? t.month : t.months}` : undefined,
+        value: months
+          ? `${months} ${months === 1 ? t.month : t.months}`
+          : undefined,
       },
     ] satisfies Fact[]
   ).filter((f) => f.value);
@@ -30,7 +32,9 @@ export default function ProjectFacts({ p }: { p: Project }) {
           <div
             key={f.label}
             className={`md:border-l md:border-white/10 md:px-6 md:first:border-l-0 md:first:pl-0 ${
-              f.wide ? "col-span-2 md:flex-[1.6]" : "md:flex-1"
+              f.wide
+                ? "col-span-2 md:flex-[1.6]"
+                : "md:flex-1 lg:whitespace-nowrap"
             }`}
           >
             <dt className="text-[10px] font-semibold uppercase tracking-[0.24em] text-accent">

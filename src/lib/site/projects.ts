@@ -91,6 +91,12 @@ export const projects: Project[] = [
     place: "Maynas, Loreto",
     img: "/proyectos/mejoramiento-urbano/mejoramiento-urbano.webp",
     year: "2024 - 2026",
+    amount: "S/ 47,645,880.47",
+    contractDate: "16/07/2024",
+    receptionDate: "29/05/2026",
+    client: "Gobierno Regional de Loreto",
+    workName:
+      "Mejoramiento Urbano en el Ámbito de los AA.HH. San Antonio Terminal, Santa Rita de Cascia, Magdalena del Mar, Villa Esperanza y Urbanización Popular de la Amistad, Distrito de San Juan Bautista-Maynas-Loreto",
   },
   {
     slug: "huambra",
