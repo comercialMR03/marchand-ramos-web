@@ -8,17 +8,10 @@ import { pad } from "@/lib/utils";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { Reveal, SmartImage } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
+import { ratioClass } from "./ratio";
 
 type Filter = "all" | Project["status"];
 const PAGE_SIZE = 6; // obras por tanda
-
-// Marco según la forma de la foto, para no recortarla
-const RATIO = {
-  video: "aspect-video",
-  standard: "aspect-4/3",
-  wide: "aspect-2/1",
-  portrait: "aspect-3/4 lg:mx-auto lg:max-w-md",
-};
 
 export default function ProjectsGrid() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -91,7 +84,7 @@ export default function ProjectsGrid() {
                     href={ROUTES.project(p.slug)}
                     aria-label={p.title}
                     tabIndex={-1}
-                    className={`group relative block overflow-hidden bg-navy-900 ${RATIO[p.ratio ?? "video"]}`}
+                    className={`group relative block overflow-hidden bg-navy-900 ${ratioClass(p.ratio)}`}
                   >
                     <SmartImage
                       src={p.img}

@@ -59,7 +59,7 @@ export default function ProjectHero({ p }: { p: Project }) {
         </div>
 
         {/* Foto principal (clickeable: abre el visor) */}
-        <ProjectCover photos={getProjectPhotos(p)} alt={p.title} />
+        <ProjectCover photos={getProjectPhotos(p)} alt={p.title} ratio={p.ratio} />
       </div>
     </section>
   );

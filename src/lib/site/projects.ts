@@ -69,7 +69,19 @@ export const projects: Project[] = [
     place: "Callería, Pucallpa",
     img: "/proyectos/taller-maestranza/taller-maestranza.webp",
     year: "2023 - 2024",
+    amount: "S/ 5,485,726.04",
+    contractDate: "27/11/2023",
+    receptionDate: "28/05/2024",
+    client: "Gobierno Regional de Ucayali",
+    workName:
+      "Mejoramiento e implementación de los Servicios del Taller de Maestranza de la Universidad Nacional de Ucayali, Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
+    // Fotos reales del proceso: la panorámica y la normal, cada una en un espacio grande
+    gallery: [
+      "/proyectos/taller-maestranza/taller-maestranza-3.webp",
+      "/proyectos/taller-maestranza/taller-maestranza-2.webp",
+    ],
   },
+
   {
     slug: "mejoramiento-urbano",
     featured: true,

@@ -18,7 +18,7 @@ const BLOCK = [
 ];
 const TAIL: Record<number, string[]> = {
   1: ["col-span-2 md:col-span-4 md:row-span-2"],
-  2: ["md:col-span-2", "md:col-span-2"],
+  2: ["col-span-2 md:col-span-2 md:row-span-2", "col-span-2 md:col-span-2 md:row-span-2"],
   3: ["col-span-2 md:col-span-2 md:row-span-2", "md:col-span-2", "md:col-span-2"],
   4: ["col-span-2 md:col-span-2 md:row-span-2", "col-span-2 md:col-span-2", "", ""],
 };
