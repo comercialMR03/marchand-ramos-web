@@ -244,8 +244,20 @@ export const projects: Project[] = [
     type: "Instalación",
     place: "Coronel Portillo - Ucayali",
     img: "/proyectos/capex/capex.webp",
+    gallery: [
+      "/proyectos/capex/barra.webp",
+      "/proyectos/capex/zona-mesas.webp",
+      "/proyectos/capex/detalle-shipibo.webp",
+      "/proyectos/capex/totem.webp",
+    ],
     ratio: "standard",
     year: "2022",
+    amount: "S/ 17,210.86",
+    contractDate: "29/03/2022",
+    receptionDate: "17/04/2022",
+    client: "Particular",
+    workName:
+      "Ejecución de Capex para la implementación de infraestructura tecnológica en el Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
   },
   {
     slug: "mejoramiento-sala-multiusos",
@@ -256,6 +268,12 @@ export const projects: Project[] = [
     img: "/proyectos/amazonia-hotel/amazonia-hotel.webp",
     ratio: "standard",
     year: "2021",
+    amount: "S/ 30,000.00",
+    contractDate: "07/12/2020",
+    receptionDate: "31/01/2021",
+    client: "Particular",
+    workName:
+      "Mejoramiento de Sala Multiusos en el 4to Nivel de las Instalaciones del Hotel América, Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
   },
   {
     slug: "instalacion-barandas-ductos",
@@ -264,8 +282,19 @@ export const projects: Project[] = [
     type: "Implementación",
     place: "Coronel Portillo - Ucayali",
     img: "/proyectos/oro-verde/oro-verde.webp",
+    gallery: [
+      "/proyectos/oro-verde/baranda-mezzanine.webp",
+      "/proyectos/oro-verde/escalera.webp",
+      "/proyectos/oro-verde/escalera-lateral.webp",
+    ],
     ratio: "portrait",
-    year: "2021",
+    year: "2020",
+    amount: "S/ 34,000.00",
+    contractDate: "10/07/2020",
+    receptionDate: "23/09/2020",
+    client: "Particular",
+    workName:
+      "Fabricación e Instalaciones de Barandas de Escalera y ducto de la obra: Construcción del Centro Comercial y Hotel 4 Estrellas - Oro Verde, Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
   },
 ];
 
