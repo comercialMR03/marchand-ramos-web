@@ -166,6 +166,12 @@ export const projects: Project[] = [
     year: "2022 - 2023",
     posMobile: "object-[25%_50%]",
     ratio: "wide",
+    amount: "S/ 5,346,154.85",
+    contractDate: "11/11/2022",
+    receptionDate: "13/11/2023",
+    client: "Universidad Nacional de Ucayali",
+    workName:
+      "Mejoramiento del Servicio de Comedor Universitario de la Universidad Nacional de Ucayali Sede Aguaytia, Distrito de Padre Abad, Provincia Padre Abad, Departamento de Ucayali.",
   },
   {
     slug: "construccion-salon-usos-multiples",

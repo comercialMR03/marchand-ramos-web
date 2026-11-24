@@ -6,11 +6,19 @@ import ProjectFacts from "@/components/projects/ProjectFacts";
 import ProjectMosaic from "@/components/projects/ProjectMosaic";
 import ProjectClosing from "@/components/projects/ProjectClosing";
 import { Reveal } from "@/components/ui";
-import { content, getProject, getProjectPhotos, projects, site } from "@/lib/site";
+import {
+  content,
+  getProject,
+  getProjectPhotos,
+  projects,
+  site,
+} from "@/lib/site";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
+
+export const instant = false;
 
 export async function generateMetadata({
   params,
