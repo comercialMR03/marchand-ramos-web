@@ -163,6 +163,7 @@ export const projects: Project[] = [
     type: "Edificación comercial",
     place: "Padre Abad, Pucallpa",
     img: "/proyectos/comedor-Unu/comedor-unu.webp",
+    gallery: ["/proyectos/comedor-Unu/comedor-unu-2.webp"],
     year: "2022 - 2023",
     posMobile: "object-[25%_50%]",
     ratio: "wide",
@@ -190,6 +191,12 @@ export const projects: Project[] = [
     place: "Yarinacocha - Ucayali",
     img: "/proyectos/local-oficinas/local-oficinas.webp",
     year: "2018 - 2019",
+    amount: "S/ 52,500.00",
+    contractDate: "12/11/2018",
+    receptionDate: "11/01/2019",
+    client: "Particular",
+    workName:
+      "Implementación de Local de oficinas de Asesoría Contable & Empresarial Real Plaza, Yarinacocha, Coronel Portillo, Departamento de Ucayali.",
   },
   {
     slug: "mejoramiento-area-ventas",
@@ -200,6 +207,12 @@ export const projects: Project[] = [
     img: "/proyectos/socopur-ventas/socopur-ventas.webp",
     ratio: "standard",
     year: "2019",
+    amount: "S/ 30,714.81",
+    contractDate: "07/03/2019",
+    receptionDate: "06/04/2019",
+    client: "Socopur S.A.C.",
+    workName:
+      "Mejoramiento de Área de Ventas, Socopur Centenario, Callería, Coronel Portillo, Departamento de Ucayali.",
   },
   {
     slug: "acondicionamiento-punto-exhibicion",
@@ -208,8 +221,21 @@ export const projects: Project[] = [
     type: "Edificación comercial",
     place: "Coronel Portillo - Ucayali",
     img: "/proyectos/punto-exhibicion/punto-exhibicion.webp",
+    gallery: [
+      "/proyectos/punto-exhibicion/ingreso.webp",
+      "/proyectos/punto-exhibicion/refrigerados.webp",
+      "/proyectos/punto-exhibicion/sala-reuniones.webp",
+      "/proyectos/punto-exhibicion/degustaciones.webp",
+      "/proyectos/punto-exhibicion/zona-mesas.webp",
+    ],
     ratio: "portrait",
     year: "2021",
+    amount: "S/ 168,890.00",
+    contractDate: "01/02/2021",
+    receptionDate: "05/05/2021",
+    client: "Gobierno Regional de Ucayali",
+    workName:
+      "Servicio de Acondicionamiento de Punto de Exhibición de Productos Regionales, Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
   },
   {
     slug: "ejecucion-capex",
