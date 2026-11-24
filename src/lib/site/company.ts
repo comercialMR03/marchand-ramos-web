@@ -2,7 +2,7 @@
 // (Los marcados con TODO son datos de ejemplo por confirmar.)
 
 export const site = {
-  name: "Marchand Ramos",
+  name: "Marchand Group",
   url: "https://marchand-ramos-web.vercel.app",
   legalName: "Marchand Ramos Contratistas Generales E.I.R.L.",
   tagline: "Contratistas Generales",

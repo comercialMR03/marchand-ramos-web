@@ -23,10 +23,10 @@ export default function About() {
           </div>
           <div className="absolute -bottom-8 right-4 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-2xl shadow-navy-900/15 sm:-right-6">
             <Image
-              src="/logo-icon.png"
+              src="/logos/logo-icon.webp"
               alt=""
-              width={530}
-              height={644}
+              width={600}
+              height={514}
               className="h-14 w-auto"
             />
             <div>

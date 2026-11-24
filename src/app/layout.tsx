@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     "edificaciones",
     "obras civiles",
     "viviendas",
+    "Marchand Group",
     "Marchand Ramos",
   ],
   openGraph: {
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     description: site.description,
     locale: "es_PE",
     type: "website",
-    images: ["/logo-horizontal.png"],
+    images: ["/logos/logo-horizontal.png"],
   },
 };
 

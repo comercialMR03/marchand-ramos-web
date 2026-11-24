@@ -20,12 +20,12 @@ export default function ProjectHero({ p }: { p: Project }) {
         <div className="mx-auto flex max-w-310 items-center justify-between px-6 py-6 sm:px-10 lg:px-16">
           <Link href={ROUTES.home} aria-label={t.home}>
             <Image
-              src="/logo-horizontal-white.png"
+              src="/logos/logo-horizontal-white.webp"
               alt={site.legalName}
-              width={1480}
-              height={644}
+              width={1200}
+              height={198}
               preload
-              className="h-10 w-auto sm:h-12"
+              className="h-8 w-auto sm:h-9"
             />
           </Link>
           <Link

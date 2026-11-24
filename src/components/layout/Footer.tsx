@@ -19,11 +19,11 @@ export default function Footer() {
       <div className="mx-auto grid max-w-310 gap-12 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-16">
         <div>
           <Image
-            src="/logo-horizontal-white.png"
+            src="/logos/logo-horizontal-white.webp"
             alt={site.legalName}
-            width={1480}
-            height={644}
-            className="h-14 w-auto"
+            width={1200}
+            height={198}
+            className="h-10 w-auto"
           />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
             {content.footer.description}

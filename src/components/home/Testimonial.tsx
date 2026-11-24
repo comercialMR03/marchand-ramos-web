@@ -31,7 +31,7 @@ export default function Testimonial() {
               <div className="absolute inset-x-6 bottom-6 top-0 overflow-hidden rounded-2xl shadow-2xl ring-4 ring-white/20 lg:-top-16 lg:inset-x-0 lg:bottom-10 lg:right-10">
                 <SmartImage
                   src={images.testimonial}
-                  alt="Equipo de obra de Marchand Ramos"
+                  alt="Equipo de obra de Marchand Group"
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"

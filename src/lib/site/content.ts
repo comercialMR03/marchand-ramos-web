@@ -59,7 +59,8 @@ export const content = {
     months: "meses",
     close: "Cerrar",
     ctaTitle: "¿Tienes un proyecto similar?",
-    ctaText: "Conversemos sobre tu obra. Te brindamos una evaluación técnica y una cotización sin compromiso.",
+    ctaText:
+      "Conversemos sobre tu obra. Te brindamos una evaluación técnica y una cotización sin compromiso.",
     fields: {
       client: "Cliente",
       workName: "Obra",
@@ -73,7 +74,7 @@ export const content = {
     eyebrow: "Nosotros",
     title: "Ingeniería peruana con visión de futuro.",
     textStart: "En",
-    textHighlight: "Marchand Ramos Contratistas Generales", // va en negrita
+    textHighlight: "Marchand Group Contratistas Generales",
     text: "transformamos ideas en obras sólidas y duraderas. Acompañamos a cada cliente desde el expediente técnico hasta la entrega final, con transparencia y un equipo que entiende que cada proyecto es una inversión de confianza.",
     badgeValue: "11+",
     badgeText: "años construyendo en el Perú",
@@ -103,7 +104,7 @@ export const content = {
       button: "Enviar solicitud",
       success: "¡Gracias! Te responderemos a la brevedad.",
     },
-    whatsappIntro: "Hola Marchand Ramos, quisiera una cotización:",
+    whatsappIntro: "Hola Marchand Group, quisiera una cotización:",
   },
   footer: {
     description:
