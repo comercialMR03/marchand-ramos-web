@@ -22,7 +22,7 @@ export default function Footer() {
             src="/logos/logo-horizontal-white.webp"
             alt={site.legalName}
             width={1200}
-            height={198}
+            height={196}
             className="h-10 w-auto"
           />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">

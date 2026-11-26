@@ -76,7 +76,7 @@ export default function Navbar() {
             src="/logos/logo-horizontal-white.webp"
             alt={site.legalName}
             width={1200}
-            height={198}
+            height={196}
             preload
             className="h-8 w-auto sm:h-9"
           />
