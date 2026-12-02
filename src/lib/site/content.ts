@@ -103,8 +103,10 @@ export const content = {
       messagePlaceholder: "Cuéntanos brevemente sobre tu proyecto",
       button: "Enviar solicitud",
       success: "¡Gracias! Te responderemos a la brevedad.",
+      sending: "Enviando…",
+      error: "No pudimos enviar tu solicitud. Inténtalo de nuevo o llámanos.",
     },
-    whatsappIntro: "Hola Marchand Group, quisiera una cotización:",
+    emailIntro: "Nueva solicitud de cotización desde la web:",
   },
   footer: {
     description:

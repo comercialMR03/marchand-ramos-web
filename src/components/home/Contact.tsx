@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { ChevronDown, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { content, projectTypes, site } from "@/lib/site";
 import { Reveal } from "@/components/ui";
 import { buttonStyles } from "@/components/ui/button-styles";
+import { sendContact } from "@/lib/actions/contact";
 
 const inputCls =
   "w-full rounded-lg border border-transparent bg-[#f1f3f6] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-steel/70 focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15";
@@ -12,23 +13,19 @@ const labelCls =
   "mb-2 block text-[11px] font-bold uppercase tracking-wider text-navy-900";
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [pending, startTransition] = useTransition();
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
-  // Envía la solicitud por correo (abre el programa de correo del visitante)
+  // Envía la solicitud al servidor (Resend); si falla, conserva lo escrito
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const msg = [
-      content.contact.whatsappIntro,
-      `• Nombre: ${d.get("name")}`,
-      `• Teléfono: ${d.get("phone")}`,
-      `• Tipo de proyecto: ${d.get("type")}`,
-      `• Detalle: ${d.get("message")}`,
-    ].join("\n");
-    const subject = `Solicitud de cotización - ${d.get("type")}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
-    setSent(true);
-    e.currentTarget.reset();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    startTransition(async () => {
+      const { ok } = await sendContact(data);
+      setStatus(ok ? "success" : "error");
+      if (ok) form.reset();
+    });
   }
 
   const items = [
@@ -87,6 +84,15 @@ export default function Contact() {
             onSubmit={handleSubmit}
             className="rounded-2xl bg-white p-7 shadow-2xl shadow-black/30 sm:p-9"
           >
+            {/* Campo trampa para bots: oculto para las personas */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className={labelCls}>
@@ -149,17 +155,22 @@ export default function Contact() {
 
             <button
               type="submit"
-              className={`${buttonStyles.primary} mt-7 inline-flex w-full gap-2 px-6 py-3.5 text-xs tracking-wider sm:w-auto sm:min-w-56`}
+              disabled={pending}
+              className={`${buttonStyles.primary} mt-7 inline-flex w-full gap-2 px-6 py-3.5 text-xs tracking-wider disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:min-w-56`}
             >
-              {content.contact.form.button}
+              {pending ? content.contact.form.sending : content.contact.form.button}
               <Send className="h-4 w-4" />
             </button>
-            {sent && (
+            {status !== "idle" && (
               <p
-                className="mt-4 text-sm font-medium text-accent-600"
+                className={`mt-4 text-sm font-medium ${
+                  status === "success" ? "text-accent-600" : "text-red-600"
+                }`}
                 role="status"
               >
-                {content.contact.form.success}
+                {status === "success"
+                  ? content.contact.form.success
+                  : content.contact.form.error}
               </p>
             )}
           </form>

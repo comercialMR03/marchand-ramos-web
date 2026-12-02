@@ -11,6 +11,8 @@ export const site = {
   phone: "(061) 574759",
   phoneHref: "+5161574759",
   email: "comercial@marchandgroup.pe",
+  // Remitente de los correos de la web (cambiar a web@marchandgroup.pe al verificar el dominio)
+  mailFrom: "Web Marchand Group <onboarding@resend.dev>",
   address: "Calle Paita N 140, Pucallpa, Perú",
   hours: "Lun – Vie: 8:00 a 18:00 · Sáb: 8:00 a 13:00",
   year: 2026,
