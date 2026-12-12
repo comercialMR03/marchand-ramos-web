@@ -1,5 +1,6 @@
 // Datos de la empresa: contacto, redes, menú y tipos de proyecto del formulario.
 // (Los marcados con TODO son datos de ejemplo por confirmar.)
+// Prueba de despliegue de la web: https://marchandgroup.pe
 
 export const site = {
   name: "Marchand Group",
