@@ -37,7 +37,7 @@ export async function sendContact(data: FormData): Promise<ContactResult> {
 
   const { error } = await new Resend(apiKey).emails.send({
     from: site.mailFrom,
-    to: site.email,
+    to: process.env.CONTACT_TO || site.email,
     subject: `Solicitud de cotización - ${type}`,
     text: [
       content.contact.emailIntro,
