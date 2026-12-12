@@ -3,7 +3,7 @@
 
 export const site = {
   name: "Marchand Group",
-  url: "https://marchand-ramos-web.vercel.app",
+  url: "https://marchandgroup.pe",
   legalName: "Marchand Ramos Contratistas Generales E.I.R.L.",
   tagline: "Contratistas Generales",
   description:
