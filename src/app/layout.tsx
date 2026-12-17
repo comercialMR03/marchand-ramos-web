@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [OG_IMAGE],
   },
+  verification: { google: "q7A6ebucAtMIaaEDQ8bNtYcw33nb5fw7UdOxQW0SWqU" },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} | ${site.tagline}`,
