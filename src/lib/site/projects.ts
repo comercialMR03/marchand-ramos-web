@@ -296,6 +296,28 @@ export const projects: Project[] = [
     workName:
       "Fabricación e Instalaciones de Barandas de Escalera y ducto de la obra: Construcción del Centro Comercial y Hotel 4 Estrellas - Oro Verde, Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
   },
+  {
+    slug: "educacion-inicial-ucayali",
+    status: "ejecucion",
+    progress: 50,
+    progressDate: "Diciembre 2026",
+    title: "Educación Inicial Ucayali",
+    type: "Infraestructura educativa",
+    place: "Coronel Portillo, Ucayali",
+    img: "/proyectos/educacion-inicial-ucayali/educacion-inicial-1.webp",
+    ratio: "standard",
+    year: "2026",
+    client: "Gobierno Regional de Ucayali",
+    amount: "S/ 5,354,729.92",
+    workName:
+      "Creación del servicio educativo de educación inicial escolarizada en las I.E.I. N° 618-B, N° 619, N° 620, N° 621, N° 622, N° 623-B y N° 624 en los distritos de Campo Verde, Manantay, Masisea, Nueva Requena e Iparía, Provincia de Coronel Portillo, Región Ucayali. CUI N° 2305590, I Etapa.",
+    gallery: [
+      "/proyectos/educacion-inicial-ucayali/educacion-inicial-2.webp",
+      "/proyectos/educacion-inicial-ucayali/educacion-inicial-3.webp",
+      "/proyectos/educacion-inicial-ucayali/educacion-inicial-4.webp",
+      "/proyectos/educacion-inicial-ucayali/educacion-inicial-5.webp",
+    ],
+  },
 ];
 
 export const getProject = (slug: string) =>
