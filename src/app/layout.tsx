@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Montserrat } from "next/font/google";
 import { site } from "@/lib/site";
+import { OG_IMAGE, organizationJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import "./globals.css";
 
 const inter = Inter({
@@ -23,22 +25,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} | ${site.tagline}`,
   description: site.description,
-  keywords: [
-    "constructora",
-    "contratistas generales",
-    "construcción Lima",
-    "edificaciones",
-    "obras civiles",
-    "viviendas",
-    "Marchand Group",
-    "Marchand Ramos",
-  ],
   openGraph: {
     title: `${site.name} | ${site.tagline}`,
     description: site.description,
+    siteName: site.name,
     locale: "es_PE",
     type: "website",
-    images: ["/logos/logo-horizontal.png"],
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | ${site.tagline}`,
+    description: site.description,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -49,7 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${montserrat.variable} ${cormorant.variable} antialiased`}
     >
-      <body className="min-h-screen font-sans">{children}</body>
+      <body className="min-h-screen font-sans">
+        <JsonLd data={organizationJsonLd} />
+        {children}
+      </body>
     </html>
   );
 }

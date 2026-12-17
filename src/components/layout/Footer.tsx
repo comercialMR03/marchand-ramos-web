@@ -94,7 +94,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-310 px-6 py-6 text-center text-xs text-white/40 sm:px-10 lg:px-16">
-          © {site.year} {site.legalName}. {content.footer.rights}
+          © {site.year} {site.legalName} {content.footer.rights}
         </p>
       </div>
     </footer>

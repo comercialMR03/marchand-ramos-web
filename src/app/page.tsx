@@ -8,6 +8,8 @@ import Testimonial from "@/components/home/Testimonial";
 import Contact from "@/components/home/Contact";
 import Footer from "@/components/layout/Footer";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <>

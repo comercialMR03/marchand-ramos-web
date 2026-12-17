@@ -77,7 +77,7 @@ export const projects: Project[] = [
       "Mejoramiento e implementación de los Servicios del Taller de Maestranza de la Universidad Nacional de Ucayali, Distrito de Callería, Provincia Coronel Portillo, Departamento de Ucayali.",
     updates: [
       {
-        date: "Dieciembre 2023",
+        date: "Diciembre 2023",
         stage: "Instalaciones",
         text: "Trabajos de instalación de sistemas eléctricos y de plomería en curso.",
         photos: [

@@ -3,8 +3,14 @@ import Footer from "@/components/layout/Footer";
 import ProjectsGrid from "@/components/projects/ProjectsGrid";
 import { content, projects, site } from "@/lib/site";
 import { pad } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = { title: `Proyectos | ${site.name}` };
+export const metadata = pageMetadata({
+  title: `Proyectos | ${site.name}`,
+  description:
+    "Obras terminadas y en ejecución de Marchand Group: edificaciones, viviendas, infraestructura educativa y obras civiles en Ucayali y la Amazonía.",
+  path: "/proyectos",
+});
 
 export default function ProyectosPage() {
   const t = content.projectsPage;

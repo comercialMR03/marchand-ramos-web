@@ -6,6 +6,7 @@ import ProjectFacts from "@/components/projects/ProjectFacts";
 import ProjectMosaic from "@/components/projects/ProjectMosaic";
 import ProjectClosing from "@/components/projects/ProjectClosing";
 import { Reveal } from "@/components/ui";
+import { pageMetadata, projectDescription } from "@/lib/seo";
 import {
   content,
   getProject,
@@ -27,7 +28,13 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const p = getProject(slug);
-  return { title: p ? `${p.title} | ${site.name}` : site.name };
+  if (!p) return { title: site.name };
+  return pageMetadata({
+    title: `${p.title} | ${site.name}`,
+    description: projectDescription(p),
+    path: `/proyectos/${p.slug}`,
+    image: p.img,
+  });
 }
 
 export default async function ProyectoPage({
