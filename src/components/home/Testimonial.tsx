@@ -13,7 +13,7 @@ export default function Testimonial() {
               <span className="block font-display text-7xl font-extrabold leading-none text-accent-soft">
                 &ldquo;
               </span>
-              <h2 className="-mt-4 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
+              <h2 className="-mt-4 font-brand text-lg uppercase leading-snug tracking-wide text-white sm:text-xl lg:text-2xl">
                 {content.testimonial.title}
               </h2>
               <blockquote className="mt-6 max-w-xl text-base italic leading-relaxed text-white/85">

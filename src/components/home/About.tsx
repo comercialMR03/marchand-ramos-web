@@ -42,7 +42,7 @@ export default function About() {
 
         <Reveal delay={0.1}>
           <Eyebrow>{content.about.eyebrow}</Eyebrow>
-          <h2 className="font-display text-3xl font-bold leading-tight text-navy-900 sm:text-4xl">
+          <h2 className="font-brand text-xl uppercase leading-snug tracking-wide text-navy-900 sm:text-2xl lg:text-3xl">
             {content.about.title}
           </h2>
           <p className="mt-6 text-base leading-relaxed text-steel">

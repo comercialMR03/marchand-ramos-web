@@ -26,7 +26,7 @@ export default function Services() {
             <Eyebrow light>
               <span className="text-white">{content.services.eyebrow}</span>
             </Eyebrow>
-            <h2 className="font-display text-3xl font-bold leading-tight text-navy-900 sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-brand text-xl uppercase leading-snug tracking-wide text-navy-900 sm:text-2xl lg:text-[1.9rem]">
               {content.services.title}
             </h2>
             <p className="mt-5 text-base leading-relaxed text-white">

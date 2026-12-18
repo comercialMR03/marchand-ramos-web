@@ -48,7 +48,7 @@ export default function Contact() {
 
       <div className="relative mx-auto grid max-w-310 items-center gap-14 px-6 sm:px-10 lg:grid-cols-2 lg:px-16">
         <Reveal>
-          <h2 className="font-display text-4xl font-bold text-white sm:text-5xl">
+          <h2 className="font-brand text-2xl uppercase leading-snug tracking-wide text-white sm:text-3xl lg:text-4xl">
             {content.contact.titleStart}{" "}
             <span className="text-accent">
               {content.contact.titleHighlight}

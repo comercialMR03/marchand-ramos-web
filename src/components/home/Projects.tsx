@@ -23,7 +23,7 @@ export default function Projects() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">
             {content.projects.eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold text-navy-900 sm:text-4xl">
+          <h2 className="mt-3 font-brand text-xl uppercase leading-snug tracking-wide text-navy-900 sm:text-2xl lg:text-3xl">
             {content.projects.title}
           </h2>
           <span className="mx-auto mt-5 block h-1 w-14 rounded-full bg-accent" />

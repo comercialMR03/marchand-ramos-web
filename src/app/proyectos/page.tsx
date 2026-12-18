@@ -40,7 +40,7 @@ export default function ProyectosPage() {
               <p className="font-serif text-base uppercase tracking-[0.45em] text-white/90 sm:text-xl">
                 {t.eyebrow}
               </p>
-              <h1 className="mt-4 font-serif text-7xl font-light leading-none sm:text-8xl lg:text-9xl">
+              <h1 className="mt-4 font-brand text-4xl uppercase leading-none tracking-wide sm:text-6xl lg:text-7xl">
                 {t.title}
               </h1>
               <p className="mt-6 max-w-md leading-relaxed text-white/60">
@@ -51,7 +51,7 @@ export default function ProyectosPage() {
             <div className="flex gap-12 sm:gap-14">
               {counts.map(({ n, label }) => (
                 <div key={label}>
-                  <p className="font-serif text-5xl font-light leading-none lining-nums">
+                  <p className="font-brand text-3xl leading-none sm:text-4xl">
                     {pad(n)}
                   </p>
                   <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.25em] text-accent">
