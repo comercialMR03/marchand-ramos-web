@@ -16,6 +16,7 @@ export async function sendContact(data: FormData): Promise<ContactResult> {
 
   const name = field(data, "name");
   const phone = field(data, "phone");
+  const email = field(data, "email");
   const type = field(data, "type");
   const message = field(data, "message");
 
@@ -24,6 +25,8 @@ export async function sendContact(data: FormData): Promise<ContactResult> {
     name.length >= 2 &&
     name.length <= 100 &&
     /^[0-9+\s()-]{6,20}$/.test(phone) &&
+    email.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
     (projectTypes as readonly string[]).includes(type) &&
     message.length >= 5 &&
     message.length <= 2000;
@@ -38,12 +41,15 @@ export async function sendContact(data: FormData): Promise<ContactResult> {
   const { error } = await new Resend(apiKey).emails.send({
     from: site.mailFrom,
     to: process.env.CONTACT_TO || site.email,
+    // Al responder el correo, la respuesta va directo al cliente
+    replyTo: email,
     subject: `Solicitud de cotización - ${type}`,
     text: [
       content.contact.emailIntro,
       "",
       `Nombre: ${name}`,
       `Teléfono: ${phone}`,
+      `Correo: ${email}`,
       `Tipo de proyecto: ${type}`,
       "",
       message,

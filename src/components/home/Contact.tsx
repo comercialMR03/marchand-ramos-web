@@ -122,6 +122,20 @@ export default function Contact() {
             </div>
 
             <div className="mt-5">
+              <label htmlFor="email" className={labelCls}>
+                {content.contact.form.email}
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder={content.contact.form.emailPlaceholder}
+                className={inputCls}
+              />
+            </div>
+
+            <div className="mt-5">
               <label htmlFor="type" className={labelCls}>
                 {content.contact.form.type}
               </label>

@@ -98,6 +98,8 @@ export const content = {
       namePlaceholder: "Tu nombre",
       phone: "Teléfono",
       phonePlaceholder: "999 999 999",
+      email: "Correo electrónico",
+      emailPlaceholder: "tucorreo@ejemplo.com",
       type: "Tipo de proyecto",
       message: "Mensaje",
       messagePlaceholder: "Cuéntanos brevemente sobre tu proyecto",
