@@ -98,7 +98,7 @@ export default function Hero() {
             <ShieldCheck className="h-6 w-6" />
           </span>
           <div>
-            <p className="font-display text-lg font-bold leading-none text-white">
+            <p className="font-brand text-sm uppercase leading-none tracking-wide text-white">
               {content.hero.badgeTitle}
             </p>
             <p className="mt-1 text-xs text-white/60">

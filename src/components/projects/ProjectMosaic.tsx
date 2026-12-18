@@ -46,7 +46,7 @@ export default function ProjectMosaic({ photos, alt }: { photos: string[]; alt: 
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-accent-600">
             {t.gallery}
           </p>
-          <h2 className="mt-3 font-serif text-4xl font-light text-navy-900 sm:text-5xl">
+          <h2 className="mt-3 font-brand text-2xl uppercase leading-snug tracking-wide text-navy-900 sm:text-3xl">
             {t.galleryTitle}
           </h2>
         </div>

@@ -48,10 +48,10 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.12}>
               <article className="cut-corner group flex h-full flex-col bg-mist p-8 transition duration-300 hover:-translate-y-1 hover:bg-white">
-                <span className="font-display text-3xl font-extrabold text-accent-600">
+                <span className="font-brand text-2xl text-accent-600">
                   {s.n}
                 </span>
-                <h3 className="mt-3 font-display text-xl font-bold leading-snug text-navy-900">
+                <h3 className="mt-3 font-brand text-base uppercase leading-snug tracking-wide text-navy-900">
                   {s.title}
                 </h3>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-steel">

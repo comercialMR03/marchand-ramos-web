@@ -98,13 +98,13 @@ export default function ProjectsGrid() {
 
                 {/* Texto */}
                 <Reveal delay={0.1}>
-                  <p className="font-serif text-5xl font-light leading-none text-accent lining-nums lg:text-6xl">
+                  <p className="font-brand text-4xl leading-none text-accent lg:text-5xl">
                     {pad(i + 1)}
                   </p>
                   <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-600">
                     {p.type}
                   </p>
-                  <h2 className="mt-3 font-serif text-4xl leading-tight text-navy-900 lg:text-5xl">
+                  <h2 className="mt-3 font-brand text-2xl uppercase leading-snug tracking-wide text-navy-900 lg:text-3xl">
                     {p.title}
                   </h2>
                   <p className="mt-3 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-steel sm:text-sm">

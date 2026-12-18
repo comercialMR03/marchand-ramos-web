@@ -5,7 +5,7 @@ import { ROUTES } from "@/lib/routes";
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-navy-950 px-6 text-center text-white">
-      <p className="font-serif text-7xl lining-nums text-accent">404</p>
+      <p className="font-brand text-6xl text-accent">404</p>
       <h1 className="mt-4 font-display text-2xl font-bold sm:text-3xl">
         Página no encontrada
       </h1>

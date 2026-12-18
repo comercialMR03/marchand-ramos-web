@@ -52,7 +52,7 @@ export default function Projects() {
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent">
                     {p.type}
                   </p>
-                  <h3 className="mt-1 font-display text-lg font-bold text-white">
+                  <h3 className="mt-1 font-brand text-sm uppercase leading-snug tracking-wide text-white">
                     {p.title}
                   </h3>
                   <p className="mt-1 flex items-center gap-1 text-xs text-white/70 opacity-0 transition duration-500 group-hover:opacity-100">

@@ -16,7 +16,7 @@ export default function ProjectClosing({ next }: { next: Project }) {
         {/* Cotizar */}
         {/* max-w-155 = mitad del contenedor (max-w-310): alinea el texto con el resto de la página */}
         <div className="flex flex-col justify-center px-6 py-16 sm:px-10 lg:ml-auto lg:w-full lg:max-w-155 lg:py-20 lg:pl-16 lg:pr-12">
-          <h2 className="font-serif text-3xl font-light text-navy-900 sm:text-4xl">
+          <h2 className="font-brand text-xl uppercase leading-snug tracking-wide text-navy-900 sm:text-2xl lg:text-3xl">
             {t.ctaTitle}
           </h2>
           <p className="mt-4 max-w-sm leading-relaxed text-steel">{t.ctaText}</p>
@@ -46,7 +46,7 @@ export default function ProjectClosing({ next }: { next: Project }) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-accent">
               {t.next}
             </p>
-            <h3 className="mt-2 font-serif text-3xl font-light sm:text-4xl">{next.title}</h3>
+            <h3 className="mt-2 font-brand text-xl uppercase leading-snug tracking-wide sm:text-2xl">{next.title}</h3>
             <span className="mt-4 inline-flex items-center gap-3 border-b border-white pb-1.5 font-display text-[11px] font-bold uppercase tracking-[0.2em] transition group-hover:border-accent group-hover:text-accent">
               {t.view}
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />

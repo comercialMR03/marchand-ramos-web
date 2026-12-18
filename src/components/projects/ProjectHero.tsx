@@ -45,7 +45,7 @@ export default function ProjectHero({ p }: { p: Project }) {
           <p className="font-serif text-2xl font-light uppercase tracking-[0.4em] text-white sm:text-3xl">
             {p.type}
           </p>
-          <h1 className="mt-6 font-serif text-5xl font-normal leading-none sm:text-7xl">
+          <h1 className="mt-6 font-brand text-3xl uppercase leading-tight tracking-wide sm:text-5xl">
             {p.title}
           </h1>
           <p className="mt-4 text-xs font-medium uppercase tracking-[0.25em] text-white/60 sm:text-sm">

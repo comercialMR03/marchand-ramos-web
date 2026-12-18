@@ -30,7 +30,7 @@ export default function About() {
               className="h-14 w-auto"
             />
             <div>
-              <p className="font-display text-3xl font-extrabold text-brand">
+              <p className="font-brand text-2xl text-brand">
                 {content.about.badgeValue}
               </p>
               <p className="text-xs font-medium text-steel">
@@ -68,7 +68,7 @@ export default function About() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-navy-900/10 bg-white p-6">
               <Target className="h-6 w-6 text-accent-600" />
-              <h3 className="mt-3 font-display font-bold text-navy-900">
+              <h3 className="mt-3 font-brand text-sm uppercase tracking-wide text-navy-900">
                 {content.about.missionTitle}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-steel">
@@ -77,7 +77,7 @@ export default function About() {
             </div>
             <div className="rounded-2xl border border-navy-900/10 bg-white p-6">
               <Eye className="h-6 w-6 text-accent-600" />
-              <h3 className="mt-3 font-display font-bold text-navy-900">
+              <h3 className="mt-3 font-brand text-sm uppercase tracking-wide text-navy-900">
                 {content.about.visionTitle}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-steel">
