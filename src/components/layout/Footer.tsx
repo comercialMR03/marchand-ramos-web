@@ -20,7 +20,7 @@ export default function Footer() {
         <div>
           <Image
             src="/logos/logo-horizontal-white.webp"
-            alt={site.legalName}
+            alt={site.name}
             width={1200}
             height={196}
             className="h-10 w-auto"

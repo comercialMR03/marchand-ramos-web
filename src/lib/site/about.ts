@@ -17,7 +17,7 @@ export const values = [
 
 export const testimonial = {
   quote:
-    "Marchand Ramos no solo construyó nuestro edificio: nos acompañó en cada decisión. Su seriedad con los plazos y la calidad de la obra superaron lo que esperábamos.",
+    "Marchand Group no solo construyó nuestro edificio: nos acompañó en cada decisión. Su seriedad con los plazos y la calidad de la obra superaron lo que esperábamos.",
   author: "Carlos Mendoza", // TODO: testimonio real
   role: "Gerente General, Inmobiliaria Horizonte",
 };

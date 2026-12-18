@@ -110,7 +110,7 @@ export const content = {
   },
   footer: {
     description:
-      "Implementando soluciones constructivas innovadoras para los desafíos más complejos del mundo.",
+      "Construimos obras sólidas en Ucayali y la Amazonía, con ingeniería precisa y calidad garantizada.",
     servicesTitle: "Servicios",
     companyTitle: "Empresa",
     contactTitle: "Contacto",
