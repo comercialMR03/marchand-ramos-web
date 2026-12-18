@@ -13,9 +13,10 @@
   --color-ink: #141c2b;
   --color-steel: #6b6f76;
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-montserrat);
-  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-caviar);
+  --font-display: var(--font-caviar);
+  --font-brand: var(--font-pirulen);
+  --font-serif: var(--font-caviar);
 }
 
 html {

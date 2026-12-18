@@ -50,7 +50,7 @@ export default function Hero() {
           initial={{ y: 24 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.8, ease }}
-          className="max-w-2xl font-display text-[2.6rem] font-extrabold leading-[1.05] text-white sm:text-6xl lg:text-7xl"
+          className="max-w-4xl font-brand text-[1.5rem] uppercase leading-[1.3] tracking-wide text-white sm:text-3xl lg:text-[2.6rem]"
         >
           {content.hero.titleStart}{" "}
           <span className="bg-linear-to-r from-accent to-accent-soft bg-clip-text text-transparent">

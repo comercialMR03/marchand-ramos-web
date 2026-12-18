@@ -33,7 +33,7 @@ export default function Stats() {
             key={s.label}
             className={`text-center ${i > 0 ? "md:border-l md:border-white/10" : ""}`}
           >
-            <p className="font-display text-4xl font-extrabold text-accent sm:text-5xl">
+            <p className="font-brand text-3xl text-accent sm:text-4xl">
               <Counter value={s.value} suffix={s.suffix} />
             </p>
             <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">

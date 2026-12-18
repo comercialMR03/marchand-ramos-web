@@ -1,24 +1,25 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import { OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Fuentes del logo: Pirulen (titular y cifras) y Caviar Dreams (resto).
+// PENDIENTE: confirmar licencia web antes de subir los archivos al repo (es público).
+const pirulen = localFont({
+  src: "../fonts/pirulen.ttf",
+  variable: "--font-pirulen",
+  display: "swap",
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
+const caviar = localFont({
+  src: [
+    { path: "../fonts/CaviarDreams.ttf", weight: "400", style: "normal" },
+    { path: "../fonts/CaviarDreams_Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-caviar",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -47,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${montserrat.variable} ${cormorant.variable} antialiased`}
+      className={`${pirulen.variable} ${caviar.variable} antialiased`}
     >
       <body className="min-h-screen font-sans">
         <JsonLd data={organizationJsonLd} />
