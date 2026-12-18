@@ -156,7 +156,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={pending}
-              className={`${buttonStyles.primary} mt-7 inline-flex w-full gap-2 px-6 py-3.5 text-xs tracking-wider disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:min-w-56`}
+              className={`${buttonStyles.primary} mt-7 inline-flex w-full gap-2 px-6 py-3.5 text-[10px] tracking-wide disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:min-w-56`}
             >
               {pending ? content.contact.form.sending : content.contact.form.button}
               <Send className="h-4 w-4" />

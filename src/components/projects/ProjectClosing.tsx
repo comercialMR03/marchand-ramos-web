@@ -22,7 +22,7 @@ export default function ProjectClosing({ next }: { next: Project }) {
           <p className="mt-4 max-w-sm leading-relaxed text-steel">{t.ctaText}</p>
           <Link
             href={ROUTES.contact}
-            className={`${buttonStyles.primary} mt-8 inline-flex gap-2 self-start px-7 py-4 text-xs tracking-wider`}
+            className={`${buttonStyles.primary} mt-8 inline-flex gap-2 self-start px-7 py-4 text-[10px] tracking-wide`}
           >
             {t.cta}
             <ArrowRight className="h-4 w-4" />

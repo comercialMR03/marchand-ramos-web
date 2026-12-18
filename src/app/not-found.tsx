@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href={ROUTES.home}
-          className={`${buttonStyles.primaryOnDark} inline-flex px-6 py-3 text-sm tracking-wide`}
+          className={`${buttonStyles.primaryOnDark} inline-flex px-6 py-3 text-xs tracking-wide`}
         >
           Ir al inicio
         </Link>

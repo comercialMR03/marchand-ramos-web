@@ -107,7 +107,7 @@ export default function Navbar() {
 
         <a
           href={to("#contacto")}
-          className={`${buttonStyles.primaryOnDark} hidden px-5 py-2.5 text-xs tracking-wider md:inline-flex`}
+          className={`${buttonStyles.primaryOnDark} hidden px-5 py-2.5 text-[10px] tracking-wide md:inline-flex`}
         >
           {content.nav.cta}
         </a>
@@ -156,7 +156,7 @@ export default function Navbar() {
             <a
               href={to("#contacto")}
               onClick={() => setOpen(false)}
-              className={`${buttonStyles.primaryOnDark} mt-2 flex w-full px-4 py-3 text-xs tracking-wider`}
+              className={`${buttonStyles.primaryOnDark} mt-2 flex w-full px-4 py-3 text-[10px] tracking-wide`}
             >
               {content.nav.cta}
             </a>

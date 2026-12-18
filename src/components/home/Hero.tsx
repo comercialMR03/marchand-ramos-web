@@ -75,7 +75,7 @@ export default function Hero() {
         >
           <a
             href="#proyectos"
-            className="group inline-flex items-center gap-2 rounded-lg bg-accent px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-navy-950 transition hover:bg-accent-soft"
+            className="group inline-flex items-center gap-2 rounded-lg bg-accent px-7 py-3.5 font-brand text-[10px] uppercase tracking-wide text-navy-950 transition hover:bg-accent-soft"
           >
             {content.hero.ctaPrimary}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
