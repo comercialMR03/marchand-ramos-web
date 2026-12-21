@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-310 gap-12 px-6 pb-10 pt-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-16">
         <div>
           <Image
-            src="/logos/logo-horizontal.webp"
+            src="/logos/logo-fondos-oscuros.webp"
             alt={site.name}
             width={1200}
             height={196}

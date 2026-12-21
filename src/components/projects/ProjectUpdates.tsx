@@ -22,7 +22,7 @@ export default function ProjectUpdates({
         <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-[0.25em] text-navy-900 sm:text-4xl">
           {done ? t.updatesDone : t.updatesRunning}
         </h2>
-        <span className="mx-auto mt-5 block h-1 w-14 rounded-full bg-accent" />
+        <span className="mx-auto mt-5 block h-1 w-14 rounded-full bg-accent-600" />
       </Reveal>
 
       {/* Línea de tiempo */}
@@ -30,7 +30,7 @@ export default function ProjectUpdates({
         {updates.map((u) => (
           <li key={`${u.date}-${u.stage}`} className="relative">
             {/* Punto celeste sobre la línea */}
-            <span className="absolute -left-9.5 top-1 h-3 w-3 rounded-full bg-accent ring-4 ring-white sm:-left-13.5" />
+            <span className="absolute -left-9.5 top-1 h-3 w-3 rounded-full bg-accent-600 ring-4 ring-white sm:-left-13.5" />
 
             <Reveal>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent-600">

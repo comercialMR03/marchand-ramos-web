@@ -67,7 +67,7 @@ export const organizationJsonLd = {
   name: site.name,
   legalName: site.legalName,
   url: site.url,
-  logo: `${site.url}/logos/logo-horizontal.png`,
+  logo: `${site.url}/logos/logo-horizontal.webp`,
   image: `${site.url}${OG_IMAGE.url}`,
   description: site.description,
   telephone: site.phoneHref,

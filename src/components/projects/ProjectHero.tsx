@@ -20,7 +20,7 @@ export default function ProjectHero({ p }: { p: Project }) {
         <div className="mx-auto flex max-w-310 items-center justify-between px-6 py-6 sm:px-10 lg:px-16">
           <Link href={ROUTES.home} aria-label={t.home}>
             <Image
-              src="/logos/logo-horizontal.webp"
+              src="/logos/logo-fondos-oscuros.webp"
               alt={site.name}
               width={1200}
               height={196}

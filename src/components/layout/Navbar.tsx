@@ -73,7 +73,7 @@ export default function Navbar() {
           aria-label={content.nav.home}
         >
           <Image
-            src="/logos/logo-horizontal.webp"
+            src="/logos/logo-fondos-oscuros.webp"
             alt={site.name}
             width={1200}
             height={196}
