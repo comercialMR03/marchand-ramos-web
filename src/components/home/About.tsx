@@ -71,7 +71,7 @@ export default function About() {
               <h3 className="mt-3 font-brand text-sm uppercase tracking-wide text-navy-900">
                 {content.about.missionTitle}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-steel">
+              <p className="mt-2 text-base leading-relaxed text-steel">
                 {content.about.mission}
               </p>
             </div>
@@ -80,7 +80,7 @@ export default function About() {
               <h3 className="mt-3 font-brand text-sm uppercase tracking-wide text-navy-900">
                 {content.about.visionTitle}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-steel">
+              <p className="mt-2 text-base leading-relaxed text-steel">
                 {content.about.vision}
               </p>
             </div>

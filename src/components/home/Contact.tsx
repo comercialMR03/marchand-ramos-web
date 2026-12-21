@@ -55,7 +55,7 @@ export default function Contact() {
             </span>
             {content.contact.titleEnd}
           </h2>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-white/80">
             {content.contact.text}
           </p>
           <ul className="mt-10 space-y-5">

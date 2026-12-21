@@ -54,7 +54,7 @@ export default function Services() {
                 <h3 className="mt-3 font-brand text-base uppercase leading-snug tracking-wide text-navy-900">
                   {s.title}
                 </h3>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-steel">
+                <p className="mt-4 flex-1 text-base leading-relaxed text-steel">
                   {s.text}
                 </p>
                 <a

@@ -25,7 +25,7 @@ export default function Footer() {
             height={196}
             className="h-10 w-auto"
           />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/75">
             {content.footer.description}
           </p>
           <div className="mt-6 flex gap-3">
@@ -48,7 +48,7 @@ export default function Footer() {
           <h3 className="text-xs font-bold uppercase tracking-[0.18em]">
             {content.footer.servicesTitle}
           </h3>
-          <ul className="mt-5 space-y-3 text-sm text-white/60">
+          <ul className="mt-5 space-y-3 text-sm text-white/75">
             {services.map((s) => (
               <li key={s.n}>
                 <Link
@@ -66,7 +66,7 @@ export default function Footer() {
           <h3 className="text-xs font-bold uppercase tracking-[0.18em]">
             {content.footer.companyTitle}
           </h3>
-          <ul className="mt-5 space-y-3 text-sm text-white/60">
+          <ul className="mt-5 space-y-3 text-sm text-white/75">
             {navLinks.slice(1).map((l) => (
               <li key={l.href}>
                 <Link
@@ -84,7 +84,7 @@ export default function Footer() {
           <h3 className="text-xs font-bold uppercase tracking-[0.18em]">
             {content.footer.contactTitle}
           </h3>
-          <ul className="mt-5 space-y-3 text-sm text-white/60">
+          <ul className="mt-5 space-y-3 text-sm text-white/75">
             <li>{site.phone}</li>
             <li>{site.email}</li>
             <li>{site.address}</li>
@@ -93,7 +93,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-310 px-6 py-6 text-center text-xs text-white/40 sm:px-10 lg:px-16">
+        <p className="mx-auto max-w-310 px-6 py-6 text-center text-xs text-white/55 sm:px-10 lg:px-16">
           © {site.year} {site.legalName} {content.footer.rights}
         </p>
       </div>
