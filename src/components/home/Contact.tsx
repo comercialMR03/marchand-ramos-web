@@ -8,7 +8,7 @@ import { buttonStyles } from "@/components/ui/button-styles";
 import { sendContact } from "@/lib/actions/contact";
 
 const inputCls =
-  "w-full rounded-lg border border-transparent bg-[#f1f3f6] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-steel/70 focus:border-accent focus:bg-white focus:ring-4 focus:ring-accent/15";
+  "w-full rounded-lg border border-transparent bg-[#f1f3f6] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-steel/70 focus:border-brand focus:bg-white focus:ring-4 focus:ring-brand/15";
 const labelCls =
   "mb-2 block text-[11px] font-bold uppercase tracking-wider text-navy-900";
 

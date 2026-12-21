@@ -26,7 +26,7 @@ export default function Projects() {
           <h2 className="mt-3 font-brand text-xl uppercase leading-snug tracking-wide text-navy-900 sm:text-2xl lg:text-3xl">
             {content.projects.title}
           </h2>
-          <span className="mx-auto mt-5 block h-1 w-14 rounded-full bg-accent" />
+          <span className="mx-auto mt-5 block h-1 w-14 rounded-full bg-brand" />
         </Reveal>
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12">
