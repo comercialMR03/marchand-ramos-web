@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { content, images } from "@/lib/site";
 import { SmartImage } from "@/components/ui";
+import { buttonStyles } from "@/components/ui/button-styles";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -75,7 +76,7 @@ export default function Hero() {
         >
           <a
             href="#proyectos"
-            className="group inline-flex items-center gap-2 rounded-lg bg-accent px-7 py-3.5 font-brand text-[10px] uppercase tracking-wide text-navy-950 transition hover:bg-accent-soft"
+            className={`group ${buttonStyles.primaryOnDark} inline-flex gap-2 px-7 py-3.5 text-[10px] tracking-wide`}
           >
             {content.hero.ctaPrimary}
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

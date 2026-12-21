@@ -8,9 +8,11 @@
 const base = "items-center justify-center rounded-lg uppercase transition";
 // Pirulen solo en los botones que convierten; el secundario queda en Caviar Dreams.
 const brand = "font-brand";
+// Mismo hover en todos los botones de acción
+const hover = "hover:brightness-110";
 
 export const buttonStyles = {
-  primary: `${base} ${brand} btn-gradient text-white hover:brightness-125`,
+  primary: `${base} ${brand} btn-gradient text-white ${hover}`,
   secondary: `${base} font-bold border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white`,
-  primaryOnDark: `${base} ${brand} btn-gradient-light text-navy-950 hover:brightness-110`,
+  primaryOnDark: `${base} ${brand} btn-gradient-light text-navy-950 ${hover}`,
 };
