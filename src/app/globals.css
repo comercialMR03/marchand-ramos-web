@@ -5,7 +5,9 @@
   --color-navy-900: #071834;
   --color-navy-800: #0b2550;
   --color-navy-700: #10337a;
-  --color-brand: #0f2f6b;
+
+  --color-brand: #204285; /* azul del logo (antes #0f2f6b) */
+  --color-logo-blue: #204285; /* azul del logo (triángulo y letras de la versión a color) */
   --color-accent: #93d3f0; /* celeste del logo */
   --color-accent-600: #2a8bbd; /* versión oscura del celeste: texto y detalles sobre fondo claro */
   --color-accent-soft: #cbe9f8;
