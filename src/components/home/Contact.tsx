@@ -178,7 +178,7 @@ export default function Contact() {
             {status !== "idle" && (
               <p
                 className={`mt-4 text-sm font-medium ${
-                  status === "success" ? "text-accent-600" : "text-red-600"
+                  status === "success" ? "text-brand" : "text-red-600"
                 }`}
                 role="status"
               >

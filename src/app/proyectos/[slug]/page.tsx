@@ -62,7 +62,7 @@ export default async function ProyectoPage({
         {about && (
           <section className="mx-auto max-w-310 px-6 pt-20 sm:px-10 lg:px-16 lg:pt-28">
             <Reveal className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-14">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-accent-600">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand">
                 {t.aboutWork}
               </p>
               <p className="font-serif text-2xl font-light leading-snug text-navy-900 sm:text-3xl lg:text-4xl">

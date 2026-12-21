@@ -7,7 +7,7 @@ export default function About() {
   return (
     <section
       id="nosotros"
-      className="relative overflow-hidden bg-mist py-24 lg:py-28"
+      className="relative overflow-hidden bg-ice py-24 lg:py-28"
     >
       <div className="mx-auto grid max-w-310 items-center gap-16 px-6 sm:px-10 lg:grid-cols-2 lg:px-16">
         <Reveal className="relative">
@@ -59,7 +59,7 @@ export default function About() {
                 key={v}
                 className="flex items-start gap-3 text-sm font-medium text-navy-900"
               >
-                <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-600" />
+                <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
                 {v}
               </li>
             ))}
@@ -67,7 +67,7 @@ export default function About() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-navy-900/10 bg-white p-6">
-              <Target className="h-6 w-6 text-accent-600" />
+              <Target className="h-6 w-6 text-brand" />
               <h3 className="mt-3 font-brand text-sm uppercase tracking-wide text-navy-900">
                 {content.about.missionTitle}
               </h3>
@@ -76,7 +76,7 @@ export default function About() {
               </p>
             </div>
             <div className="rounded-2xl border border-navy-900/10 bg-white p-6">
-              <Eye className="h-6 w-6 text-accent-600" />
+              <Eye className="h-6 w-6 text-brand" />
               <h3 className="mt-3 font-brand text-sm uppercase tracking-wide text-navy-900">
                 {content.about.visionTitle}
               </h3>

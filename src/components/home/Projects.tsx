@@ -20,7 +20,7 @@ export default function Projects() {
     <section id="proyectos" className="relative bg-white py-24 lg:py-28">
       <div className="mx-auto max-w-310 px-6 sm:px-10 lg:px-16">
         <Reveal className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent-600">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
             {content.projects.eyebrow}
           </p>
           <h2 className="mt-3 font-brand text-xl uppercase leading-snug tracking-wide text-navy-900 sm:text-2xl lg:text-3xl">

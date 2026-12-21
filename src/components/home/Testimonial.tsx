@@ -6,11 +6,11 @@ export default function Testimonial() {
     <section className="relative bg-white pb-24 pt-32 lg:pb-28 lg:pt-36">
       <div className="mx-auto max-w-310 px-6 sm:px-10 lg:px-16">
         <Reveal>
-          <div className="relative grid overflow-visible rounded-3xl bg-linear-to-br from-brand via-navy-700 to-accent-600 lg:grid-cols-[1.4fr_1fr]">
+          <div className="relative grid overflow-visible rounded-3xl border border-accent/25 bg-navy-900 lg:grid-cols-[1.4fr_1fr]">
             <div className="blueprint pointer-events-none absolute inset-0 rounded-3xl opacity-60" />
 
             <div className="relative p-8 sm:p-12 lg:p-14">
-              <span className="block font-display text-7xl font-extrabold leading-none text-accent-soft">
+              <span className="block font-display text-7xl font-extrabold leading-none text-accent">
                 &ldquo;
               </span>
               <h2 className="-mt-4 font-brand text-lg uppercase leading-snug tracking-wide text-white sm:text-xl lg:text-2xl">

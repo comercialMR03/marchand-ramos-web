@@ -1,42 +1,28 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { content, images, services } from "@/lib/site";
-import { Eyebrow, Reveal, SmartImage } from "@/components/ui";
+import { content, services } from "@/lib/site";
+import { Eyebrow, Reveal } from "@/components/ui";
 
 export default function Services() {
   return (
-    <section id="servicios" className="relative bg-[#6c8cc2]">
+    <section id="servicios" className="relative bg-paper">
       {/* Pestaña que sube hacia el hero */}
-      <div className="tab-trapezoid absolute -top-10 left-1/2 h-10 w-[46%] min-w-65 -translate-x-1/2 bg-[#6c8cc2]" />
-
-      {/* Fondo con foto */}
-      <div className="absolute inset-0 overflow-hidden">
-        <SmartImage
-          src={images.services}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-20 md:mix-blend-luminosity"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-[#6c8cc2] via-[#7d9bcd]/80 to-[#90acd8]" />
-      </div>
+      <div className="tab-trapezoid absolute -top-10 left-1/2 h-10 w-[46%] min-w-65 -translate-x-1/2 bg-paper" />
 
       <div className="relative mx-auto max-w-310 px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-xl">
-            <Eyebrow light>
-              <span className="text-white">{content.services.eyebrow}</span>
-            </Eyebrow>
+            <Eyebrow>{content.services.eyebrow}</Eyebrow>
             <h2 className="font-brand text-xl uppercase leading-snug tracking-wide text-navy-900 sm:text-2xl lg:text-[1.9rem]">
               {content.services.title}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-white">
+            <p className="mt-5 text-base leading-relaxed text-steel">
               {content.services.text}
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <a
               href="#contacto"
-              className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white"
+              className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand"
             >
               {content.services.cta}
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -47,8 +33,8 @@ export default function Services() {
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.12}>
-              <article className="cut-corner group flex h-full flex-col bg-mist p-8 transition duration-300 hover:-translate-y-1 hover:bg-white">
-                <span className="font-brand text-2xl text-accent-600">
+              <article className="cut-corner group flex h-full flex-col border border-navy-900/10 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/10">
+                <span className="font-brand text-2xl text-brand">
                   {s.n}
                 </span>
                 <h3 className="mt-3 font-brand text-base uppercase leading-snug tracking-wide text-navy-900">
@@ -59,7 +45,7 @@ export default function Services() {
                 </p>
                 <a
                   href="#proyectos"
-                  className="mt-8 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-accent-600"
+                  className="mt-8 inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-brand"
                 >
                   {content.services.cardLink}
                   <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -4,14 +4,12 @@
   --color-navy-950: #040d1f;
   --color-navy-900: #071834;
   --color-navy-800: #0b2550;
-  --color-navy-700: #10337a;
 
   --color-brand: #204285; /* azul del logo (antes #0f2f6b) */
-  --color-logo-blue: #204285; /* azul del logo (triángulo y letras de la versión a color) */
   --color-accent: #93d3f0; /* celeste del logo */
-  --color-accent-600: #2a8bbd; /* versión oscura del celeste: texto y detalles sobre fondo claro */
   --color-accent-soft: #cbe9f8;
-  --color-mist: #eef5fc;
+  --color-ice: #f8fafc; /* gris hielo: fondo claro casi blanco */
+  --color-paper: #f4f6f9; /* blanco arquitectónico frío */
   --color-ink: #141c2b;
   --color-steel: #4a5260;
 
@@ -84,7 +82,7 @@ body {
     135deg,
     var(--color-navy-900) 0%,
     var(--color-brand) 60%,
-    var(--color-accent-600) 130%
+    var(--color-accent) 130%
   );
 }
 

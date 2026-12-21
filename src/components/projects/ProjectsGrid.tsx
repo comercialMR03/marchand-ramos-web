@@ -47,11 +47,11 @@ export default function ProjectsGrid() {
               }`}
             >
               {tab.label}
-              <sup className="ml-1.5 font-serif text-sm tracking-normal text-accent-600 lining-nums">
+              <sup className="ml-1.5 font-serif text-sm tracking-normal text-brand lining-nums">
                 {pad(byFilter(tab.id).length)}
               </sup>
               {filter === tab.id && (
-                <span className="absolute inset-x-0 -bottom-px h-0.5 bg-accent-600" />
+                <span className="absolute inset-x-0 -bottom-px h-0.5 bg-brand" />
               )}
             </button>
           ))}
@@ -98,10 +98,10 @@ export default function ProjectsGrid() {
 
                 {/* Texto */}
                 <Reveal delay={0.1}>
-                  <p className="font-brand text-4xl leading-none text-accent-600 lg:text-5xl">
+                  <p className="font-brand text-4xl leading-none text-brand lg:text-5xl">
                     {pad(i + 1)}
                   </p>
-                  <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-600">
+                  <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-brand">
                     {p.type}
                   </p>
                   <h2 className="mt-3 font-brand text-2xl uppercase leading-snug tracking-wide text-navy-900 lg:text-3xl">
@@ -109,7 +109,7 @@ export default function ProjectsGrid() {
                   </h2>
                   <p className="mt-3 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-steel sm:text-sm">
                     <MapPin
-                      className="h-3.5 w-3.5 shrink-0 text-accent-600"
+                      className="h-3.5 w-3.5 shrink-0 text-brand"
                       strokeWidth={1.5}
                     />
                     {p.place}
@@ -122,7 +122,7 @@ export default function ProjectsGrid() {
                       <>
                         <div className="flex items-end justify-between">
                           <span className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-navy-900">
-                            <span className="h-1.5 w-1.5 rounded-full bg-accent-600" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                             {getStatusLabel(p)}
                           </span>
                           <span className="font-serif text-2xl text-navy-900">
@@ -131,14 +131,14 @@ export default function ProjectsGrid() {
                         </div>
                         <div className="mt-3 h-0.5 bg-navy-900/10">
                           <div
-                            className="h-full bg-accent-600"
+                            className="h-full bg-brand"
                             style={{ width: `${p.progress ?? 0}%` }}
                           />
                         </div>
                       </>
                     ) : (
                       <span className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-navy-900">
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent-600" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                         {getStatusLabel(p)}
                       </span>
                     )}
@@ -146,7 +146,7 @@ export default function ProjectsGrid() {
 
                   <Link
                     href={ROUTES.project(p.slug)}
-                    className="group mt-8 inline-flex items-center gap-3 border-b border-navy-900 pb-1.5 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-navy-900 transition hover:border-accent-600 hover:text-accent-600"
+                    className="group mt-8 inline-flex items-center gap-3 border-b border-navy-900 pb-1.5 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-navy-900 transition hover:border-brand hover:text-brand"
                   >
                     {t.view}
                     <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />

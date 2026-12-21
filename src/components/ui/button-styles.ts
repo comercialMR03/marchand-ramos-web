@@ -13,6 +13,6 @@ const hover = "hover:brightness-110";
 
 export const buttonStyles = {
   primary: `${base} ${brand} btn-gradient text-white ${hover}`,
-  secondary: `${base} font-bold border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white`,
+  secondary: `${base} font-bold border border-brand text-brand hover:bg-brand hover:text-white`,
   primaryOnDark: `${base} ${brand} btn-gradient-light text-navy-950 ${hover}`,
 };

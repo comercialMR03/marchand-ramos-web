@@ -41,7 +41,7 @@ export function SmartImage({ alt, className, ...props }: ImageProps) {
       <div
         role="img"
         aria-label={alt}
-        className={`absolute inset-0 flex items-center justify-center bg-linear-to-br from-navy-800 via-brand to-accent-600 ${className ?? ""}`}
+        className={`absolute inset-0 flex items-center justify-center bg-linear-to-br from-navy-800 via-brand to-accent ${className ?? ""}`}
       >
         <Building2 className="h-12 w-12 text-white/40" strokeWidth={1.25} />
       </div>
@@ -67,7 +67,7 @@ export function Eyebrow({
   return (
     <p
       className={`mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] ${
-        light ? "text-accent" : "text-accent-600"
+        light ? "text-accent" : "text-brand"
       }`}
     >
       <span className="h-px w-8 bg-current" />
