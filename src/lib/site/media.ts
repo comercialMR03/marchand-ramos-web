@@ -7,6 +7,6 @@ const u = (id: string, w = 1400) =>
 
 export const images = {
   hero: "/images/hero.webp",
-  about: u("photo-1541888946425-d81bb19240f5", 1200),
+  about: "/images/about.webp",
   testimonial: u("photo-1504307651254-35680f356dfd", 1000),
 };

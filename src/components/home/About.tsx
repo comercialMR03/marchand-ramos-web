@@ -21,19 +21,19 @@ export default function About() {
             />
             <div className="absolute inset-0 bg-linear-to-t from-navy-900/50 to-transparent" />
           </div>
-          <div className="absolute -bottom-8 right-4 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-2xl shadow-navy-900/15 sm:-right-6">
+          <div className="absolute -bottom-6 right-4 flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-xl shadow-navy-900/15 sm:-right-4">
             <Image
               src="/logos/logo-icon.webp"
               alt=""
               width={600}
               height={514}
-              className="h-14 w-auto"
+              className="h-10 w-auto"
             />
             <div>
-              <p className="font-brand text-2xl text-brand">
+              <p className="font-brand text-xl leading-none text-brand">
                 {content.about.badgeValue}
               </p>
-              <p className="text-xs font-medium text-steel">
+              <p className="mt-1 text-[11px] font-medium text-steel">
                 {content.about.badgeText}
               </p>
             </div>
