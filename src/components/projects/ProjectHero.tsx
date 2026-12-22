@@ -13,6 +13,10 @@ export default function ProjectHero({ p }: { p: Project }) {
       ? `${getStatusLabel(p)} · ${p.receptionDate}`
       : getStatusLabel(p);
 
+  // Pirulen es muy ancha: el tamaño del título se ajusta a la palabra más larga
+  // para que nunca se salga de su columna (≈0,92 em por letra, con el espaciado).
+  const longestWord = Math.max(...p.title.split(/\s+/).map((w) => w.length));
+
   return (
     <section className="relative bg-navy-950 text-white">
       {/* Encabezado mínimo: logo + volver */}
@@ -41,13 +45,20 @@ export default function ProjectHero({ p }: { p: Project }) {
       {/* Portada */}
       <div className="mx-auto grid max-w-310 items-center gap-12 px-6 pb-16 pt-32 sm:px-10 lg:min-h-svh lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-28">
         {/* Texto */}
-        <div className="text-center">
+        <div className="min-w-0 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.35em] text-accent sm:text-sm">
             {p.type}
           </p>
-          <h1 className="mt-6 font-brand text-3xl uppercase leading-tight tracking-wide sm:text-5xl">
-            {p.title}
-          </h1>
+          <div className="mt-6 [container-type:inline-size]">
+            <h1
+              className="font-brand uppercase leading-tight tracking-wide [--title-max:1.875rem] sm:[--title-max:3rem]"
+              style={{
+                fontSize: `min(var(--title-max), calc(100cqw / ${(longestWord * 0.92).toFixed(2)}))`,
+              }}
+            >
+              {p.title}
+            </h1>
+          </div>
           <p className="mt-4 text-xs font-medium uppercase tracking-[0.25em] text-white/60 sm:text-sm">
             {p.place}
           </p>
