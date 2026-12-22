@@ -86,7 +86,9 @@ export const content = {
       "Ser una empresa constructora competitiva e innovadora, que desarrolla proyectos modernos respetando las normas técnicas, sociales y ambientales.",
   },
   testimonial: {
-    title: "Construimos confianza en cada ladrillo",
+    titleStart: "Construimos",
+    titleHighlight: "confianza", // palabra en celeste
+    titleEnd: "en cada ladrillo",
   },
   contact: {
     titleStart: "¿Listo para",
