@@ -42,7 +42,7 @@ export default function ProjectHero({ p }: { p: Project }) {
       <div className="mx-auto grid max-w-310 items-center gap-12 px-6 pb-16 pt-32 sm:px-10 lg:min-h-svh lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-28">
         {/* Texto */}
         <div className="text-center">
-          <p className="font-serif text-2xl font-light uppercase tracking-[0.4em] text-white sm:text-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.35em] text-accent sm:text-sm">
             {p.type}
           </p>
           <h1 className="mt-6 font-brand text-3xl uppercase leading-tight tracking-wide sm:text-5xl">
