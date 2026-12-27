@@ -54,7 +54,7 @@ export default async function ProyectoPage({
 
   return (
     <>
-      <main className="bg-white">
+      <main className="bg-snow">
         <ProjectHero p={p} />
         <ProjectFacts p={p} />
 

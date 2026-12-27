@@ -8,6 +8,7 @@
   --color-brand: #204285; /* azul del logo (antes #0f2f6b) */
   --color-accent: #93d3f0; /* celeste del logo */
   --color-accent-soft: #cbe9f8;
+  --color-snow: #fcfeff; /* blanco frío: reemplaza al blanco puro en fondos de página */
   --color-ice: #f8fafc; /* gris hielo: fondo claro casi blanco */
   --color-paper: #f4f6f9; /* blanco arquitectónico frío */
   --color-ink: #141c2b;
@@ -25,7 +26,7 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-snow);
   color: var(--color-ink);
 }
 

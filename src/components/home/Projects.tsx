@@ -17,7 +17,7 @@ const layout = [
 
 export default function Projects() {
   return (
-    <section id="proyectos" className="relative bg-white py-24 lg:py-28">
+    <section id="proyectos" className="relative bg-snow py-24 lg:py-28">
       <div className="mx-auto max-w-310 px-6 sm:px-10 lg:px-16">
         <Reveal className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
@@ -61,7 +61,7 @@ export default function Projects() {
                   </p>
                 </div>
                 {i < 3 && (
-                  <span className="tab-trapezoid absolute bottom-0 left-1/2 hidden h-3 w-24 -translate-x-1/2 bg-white md:block" />
+                  <span className="tab-trapezoid absolute bottom-0 left-1/2 hidden h-3 w-24 -translate-x-1/2 bg-snow md:block" />
                 )}
               </Link>
             </Reveal>

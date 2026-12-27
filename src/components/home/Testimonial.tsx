@@ -3,7 +3,7 @@ import { Reveal, SmartImage } from "@/components/ui";
 
 export default function Testimonial() {
   return (
-    <section className="relative bg-white pb-24 pt-32 lg:pb-28 lg:pt-36">
+    <section className="relative bg-snow pb-24 pt-32 lg:pb-28 lg:pt-36">
       <div className="mx-auto max-w-310 px-6 sm:px-10 lg:px-16">
         <Reveal>
           <div className="relative grid overflow-visible rounded-3xl border border-accent/25 bg-navy-900 lg:grid-cols-[1.4fr_1fr]">
